@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>US Cell Tower Documentation Guide</title>
+  <meta name="description" content="Searchable guide to US cell tower permitting, leasing, inspections, maintenance, operations, and compliance documents." />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-2: #f0f4f9;
+      --text: #18212f;
+      --muted: #5f6b7a;
+      --border: #d9e1ea;
+      --accent: #234a84;
+      --accent-2: #2e6cbf;
+      --ok: #0f766e;
+      --warn: #9a6700;
+      --danger: #9f1239;
+      --shadow: 0 12px 30px rgba(19, 33, 52, 0.08);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --max: 1240px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(46,108,191,0.08), transparent 28%),
+        linear-gradient(180deg, #fbfcfe 0%, var(--bg) 100%);
+      line-height: 1.55;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { width: min(100% - 28px, var(--max)); margin: 0 auto; }
+    .hero {
+      padding: 64px 0 28px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(35, 74, 132, 0.08);
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 4rem);
+      line-height: 1.02;
+      margin: 16px 0 16px;
+      max-width: 900px;
+    }
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      max-width: 860px;
+      color: var(--muted);
+      margin: 0 0 24px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .panel {
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(217,225,234,0.8);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-card {
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .stat {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+    .stat strong {
+      display: block;
+      font-size: 1.4rem;
+    }
+    .search-row {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr auto;
+      gap: 12px;
+      position: sticky;
+      top: 10px;
+      z-index: 5;
+      margin-top: 18px;
+    }
+    .field, .button, select {
+      min-height: 52px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font: inherit;
+    }
+    .field, select {
+      width: 100%;
+      padding: 0 16px;
+      color: var(--text);
+    }
+    .field:focus, select:focus {
+      outline: 3px solid rgba(46,108,191,0.14);
+      border-color: var(--accent-2);
+    }
+    .button {
+      padding: 0 18px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+    }
+    .button.primary {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+    .button.secondary {
+      background: var(--surface);
+      color: var(--text);
+    }
+    .button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(35, 74, 132, 0.12);
+      text-decoration: none;
+    }
+    section {
+      padding: 14px 0 24px;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+    }
+    .section-head p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      max-width: 760px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 600;
+    }
+    .chip.active {
+      background: rgba(35, 74, 132, 0.1);
+      border-color: rgba(35,74,132,0.25);
+      color: var(--accent);
+    }
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .quick-card {
+      padding: 18px;
+    }
+    .quick-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+    .quick-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .library-layout {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .sidebar {
+      position: sticky;
+      top: 78px;
+      padding: 18px;
+    }
+    .sidebar h3 {
+      font-size: 0.95rem;
+      margin: 0 0 12px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--muted);
+    }
+    .filter-group + .filter-group { margin-top: 18px; }
+    .stack {
+      display: grid;
+      gap: 10px;
+    }
+    .check {
+      display: flex;
+      gap: 10px;
+      align-items: start;
+      color: var(--text);
+      font-size: 0.97rem;
+    }
+    .results-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .results-meta {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .doc-card {
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+    }
+    .doc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 16px;
+    }
+    .doc-card h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      line-height: 1.3;
+    }
+    .doc-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .pill.critical { background: rgba(159,18,57,0.08); color: var(--danger); border-color: rgba(159,18,57,0.16); }
+    .pill.recurring { background: rgba(15,118,110,0.08); color: var(--ok); border-color: rgba(15,118,110,0.16); }
+    .pill.local { background: rgba(154,103,0,0.08); color: var(--warn); border-color: rgba(154,103,0,0.18); }
+    .doc-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .tiny {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .footer {
+      padding: 36px 0 56px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    dialog {
+      width: min(760px, calc(100% - 18px));
+      border: none;
+      border-radius: 22px;
+      padding: 0;
+      box-shadow: 0 30px 90px rgba(16, 24, 40, 0.28);
+    }
+    dialog::backdrop { background: rgba(11, 18, 32, 0.55); backdrop-filter: blur(2px); }
+    .modal {
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+    }
+    .icon-btn {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      width: 42px;
+      height: 42px;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+    .empty {
+      padding: 32px 18px;
+      text-align: center;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,0.55);
+    }
+    @media (max-width: 1024px) {
+      .hero-grid, .library-layout, .search-row, .cards, .quick-grid { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .stats { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: min(100% - 18px, var(--max)); }
+      .hero { padding-top: 34px; }
+      .hero-card, .sidebar, .doc-card, .quick-card, .modal { padding: 16px; }
+      .stats { grid-template-columns: 1fr; }
+      .doc-top { flex-direction: column; }
+      .results-top, .section-head { flex-direction: column; align-items: start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <span class="eyebrow">US telecom infrastructure reference</span>
+      <h1>US Cell Tower Documentation Guide</h1>
+      <p>Search, filter, and review the core documents commonly involved in cell tower permitting, leasing, inspections, maintenance, operations, and ongoing compliance. Built for fast operational use, not passive reading.</p>
+
+      <div class="hero-grid">
+        <div class="panel hero-card">
+          <div>
+            <strong style="font-size:1.02rem;">What this site does</strong>
+            <p style="margin-top:8px;">Use the library to find a document, understand why it matters, identify the relevant authority, and jump to the official source where one is available.</p>
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <span class="tiny">Documents</span>
+              <strong id="stat-docs">0</strong>
+              <span class="tiny">Total records in this guide</span>
+            </div>
+            <div class="stat">
+              <span class="tiny">Categories</span>
+              <strong id="stat-cats">0</strong>
+              <span class="tiny">Permitting to reporting</span>
+            </div>
+            <div class="stat">
+              <span class="tiny">Official links</span>
+              <strong id="stat-links">0</strong>
+              <span class="tiny">Direct source references</span>
+            </div>
+          </div>
+          <div class="doc-actions">
+            <a href="#library" class="button primary">Browse library</a>
+            <button class="button secondary" id="copy-link-btn" type="button">Copy page link</button>
+          </div>
+        </div>
+
+        <div class="panel hero-card">
+          <strong style="font-size:1.02rem;">How to use it</strong>
+          <div class="stack">
+            <div>
+              <strong>1. Search by keyword</strong>
+              <p class="tiny">Try tower registration, zoning, lease, RF, FAA, OSHA, or maintenance log.</p>
+            </div>
+            <div>
+              <strong>2. Filter by category or lifecycle</strong>
+              <p class="tiny">Useful when you only care about permitting, operations, or ongoing compliance.</p>
+            </div>
+            <div>
+              <strong>3. Open a document card</strong>
+              <p class="tiny">See the plain-English description, authority, priority badges, and source link.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="search-row">
+        <input id="searchInput" class="field panel" type="search" placeholder="Search document name, authority, or description" />
+        <select id="categorySelect" class="panel" aria-label="Filter by category"></select>
+        <select id="lifecycleSelect" class="panel" aria-label="Filter by lifecycle"></select>
+        <button id="clearBtn" class="button primary" type="button">Clear</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Browse by category</h2>
+            <p>Fast entry points for the main documentation buckets typically encountered in tower projects and operations.</p>
+          </div>
+        </div>
+        <div class="chips" id="categoryChips"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Quick views</h2>
+            <p>Start from the operational lens that usually matters most.</p>
+          </div>
+        </div>
+        <div class="quick-grid">
+          <article class="panel quick-card">
+            <h3>Site Acquisition & Leasing</h3>
+            <p>Focus on lease agreements, title, easements, access rights, and site control requirements.</p>
+          </article>
+          <article class="panel quick-card">
+            <h3>Permitting & Approvals</h3>
+            <p>Pull up zoning, construction, environmental, FCC, FAA, and local authorization items.</p>
+          </article>
+          <article class="panel quick-card">
+            <h3>Inspection, Operations & Reporting</h3>
+            <p>Review maintenance logs, structural checks, RF safety, incident records, and compliance reporting.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="library">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Document library</h2>
+            <p>Every record from the source file is included below. Use filters on the left or the sticky search controls above.</p>
+          </div>
+        </div>
+
+        <div class="library-layout">
+          <aside class="panel sidebar">
+            <div class="filter-group">
+              <h3>Priority</h3>
+              <div class="stack" id="priorityFilters"></div>
+            </div>
+            <div class="filter-group">
+              <h3>Source link</h3>
+              <div class="stack">
+                <label class="check"><input type="checkbox" id="officialOnly" /> Only show records with official source links</label>
+              </div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="results-top">
+              <div class="results-meta" id="resultsMeta"></div>
+              <div class="tiny">Click a document for full details.</div>
+            </div>
+            <div id="cards" class="cards"></div>
+            <div id="emptyState" class="empty" hidden>No documents match the current filters.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="footer">
+      <div class="wrap">
+        <strong>Disclaimer.</strong> This guide is informational and operational in nature. It does not replace legal, engineering, zoning, environmental, tax, or regulatory advice. Local requirements can vary materially by jurisdiction and project conditions.
+      </div>
+    </section>
+  </main>
+
+  <dialog id="docDialog" aria-labelledby="dialogTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div class="tiny" id="dialogCategory"></div>
+          <h2 id="dialogTitle" style="margin:6px 0 0;"></h2>
+        </div>
+        <button class="icon-btn" id="closeDialogBtn" aria-label="Close dialog">✕</button>
+      </div>
+      <p id="dialogDescription" style="margin:0; color: var(--muted);"></p>
+      <div class="meta" id="dialogMeta"></div>
+      <div id="dialogSourceWrap"></div>
+      <div class="tiny">Local requirements may vary. Treat local zoning, building, and environmental requirements as jurisdiction-specific unless the source is a federal authority.</div>
+    </div>
+  </dialog>
+
+  <script>
+    const DOCS = [
+  {
+    "id": "fcc-antenna-structure-registration-asr",
+    "category": "Permitting",
+    "name": "FCC Antenna Structure Registration (ASR)",
+    "description": "Registration of tower structure over 200 ft with FCC.",
+    "authority": "FCC",
+    "source": "https://www.fcc.gov/wireless/systems-utilities/antenna-structure-registration [web:16]",
+    "hasOfficialLink": true,
+    "lifecycle": "Permitting & Approvals",
+    "priority": [
+      "Critical"
+    ]
+  },
+  {
+    "id": "faa-no-hazard-determination-letter",
+    "category": "Permitting",
+    "name": "FAA No Hazard Determination Letter",
+    "description": "FAA approval confirming no aviation hazard.",
+    "authority": "FAA",
+    "source": "https://oea.faa.gov/oea/asr",
+    "hasOfficialLink": true,
+    "lifecycle": "Permitting & Approvals",
+    "priority": [
+      "Critical"
+    ]
+  },
+  {
+    "id": "local-zoning-conditional-use-permit",
+    "category": "Permitting",
+    "name": "Local Zoning/Conditional Use Permit",
+    "description": "Local government approval for land use.",
+    "authority": "Local Zoning",
+    "source": "Varies by locality",
+    "hasOfficialLink": false,
+    "lifecycle": "Permitting & Approvals",
+    "priority": [
+      "Critical",
+      "Local-jurisdiction"
+    ]
+  },
+  {
+    "id": "building-construction-permit",
+    "category": "Permitting",
+    "name": "Building/Construction Permit",
+    "description": "Permit for physical construction.",
+    "authority": "Local Building Dept",
+    "source": "Varies by locality",
+    "hasOfficialLink": false,
+    "lifecycle": "Permitting & Approvals",
+    "priority": [
+      "Critical",
+      "Local-jurisdiction"
+    ]
+  },
+  {
+    "id": "environmental-assessment-ea-or-fonsi-finding",
+    "category": "Permitting",
+    "name": "Environmental Assessment (EA) or FONSI finding",
+    "description": "NEPA compliance if significant impact.",
+    "authority": "NEPA/FCC",
+    "source": "https://www.fcc.gov/environmental",
+    "hasOfficialLink": true,
+    "lifecycle": "Permitting & Approvals",
+    "priority": [
+      "Critical"
+    ]
+  },
+  {
+    "id": "structural-engineering-report",
+    "category": "Permitting",
+    "name": "Structural Engineering Report",
+    "description": "Engineer certification of load capacity.",
+    "authority": "TIA-222",
+    "source": "https://www.tiaonline.org/standards/standards-list/",
+    "hasOfficialLink": true,
+    "lifecycle": "Permitting & Approvals",
+    "priority": [
+      "Recurring"
+    ]
+  },
+  {
+    "id": "geotechnical-soil-report",
+    "category": "Permitting",
+    "name": "Geotechnical Soil Report",
+    "description": "Soil stability analysis.",
+    "authority": "Local Engineer",
+    "source": "Local engineer",
+    "hasOfficialLink": false,
+    "lifecycle": "Permitting & Approvals",
+    "priority": [
+      "Recurring",
+      "Local-jurisdiction"
+    ]
+  },
+  {
+    "id": "rf-exposure-compliance-report-nier",
+    "category": "Permitting",
+    "name": "RF Exposure Compliance Report (NIER)",
+    "description": "Calculations showing RF below limits.",
+    "authority": "FCC OET Bulletin 65",
+    "source": "https://www.fcc.gov/general/oet-bulletin-65",
+    "hasOfficialLink": true,
+    "lifecycle": "Permitting & Approvals",
+    "priority": [
+      "Critical",
+      "Recurring"
+    ]
+  },
+  {
+    "id": "site-plan-and-elevation-drawings",
+    "category": "Permitting",
+    "name": "Site Plan and Elevation Drawings",
+    "description": "Detailed site layouts.",
+    "authority": "Local Planning",
+    "source": "Local planning dept",
+    "hasOfficialLink": false,
+    "lifecycle": "Permitting & Approvals",
+    "priority": [
+      "Local-jurisdiction"
+    ]
+  },
+  {
+    "id": "performance-bond-surety-bond",
+    "category": "Permitting",
+    "name": "Performance Bond/Surety Bond",
+    "description": "Financial guarantee for removal.",
+    "authority": "Local Req",
+    "source": "Local req",
+    "hasOfficialLink": false,
+    "lifecycle": "Permitting & Approvals",
+    "priority": [
+      "Local-jurisdiction"
+    ]
+  },
+  {
+    "id": "cell-tower-lease-agreement",
+    "category": "Leasing",
+    "name": "Cell Tower Lease Agreement",
+    "description": "Primary contract with landowner.",
+    "authority": "Contract Law",
+    "source": "https://www.agreements.ai/templates/cell-tower-lease-agreement [web:17]",
+    "hasOfficialLink": true,
+    "lifecycle": "Site Acquisition & Leasing",
+    "priority": [
+      "Common"
+    ]
+  },
+  {
+    "id": "lease-amendments-addendums",
+    "category": "Leasing",
+    "name": "Lease Amendments/Addendums",
+    "description": "Changes to original lease.",
+    "authority": "Contract Law",
+    "source": "nan",
+    "hasOfficialLink": false,
+    "lifecycle": "Site Acquisition & Leasing",
+    "priority": [
+      "Common"
+    ]
+  },
+  {
+    "id": "rent-payment-ledgers",
+    "category": "Leasing",
+    "name": "Rent Payment Ledgers",
+    "description": "Proof of payments.",
+    "authority": "Contract",
+    "source": "nan",
+    "hasOfficialLink": false,
+    "lifecycle": "Site Acquisition & Leasing",
+    "priority": [
+      "Common"
+    ]
+  },
+  {
+    "id": "security-deposit-agreement",
+    "category": "Leasing",
+    "name": "Security Deposit Agreement",
+    "description": "Deposit terms and returns.",
+    "authority": "Contract",
+    "source": "nan",
+    "hasOfficialLink": false,
+    "lifecycle": "Site Acquisition & Leasing",
+    "priority": [
+      "Common"
+    ]
+  },
+  {
+    "id": "insurance-certificates-liability-property",
+    "category": "Leasing",
+    "name": "Insurance Certificates (Liability, Property)",
+    "description": "Proof of coverage.",
+    "authority": "Contract",
+    "source": "nan",
+    "hasOfficialLink": false,
+    "lifecycle": "Site Acquisition & Leasing",
+    "priority": [
+      "Recurring"
+    ]
+  },
+  {
+    "id": "tia-222-structural-inspection-report",
+    "category": "Maintenance",
+    "name": "TIA-222 Structural Inspection Report",
+    "description": "Every 3-10 years based on class.",
+    "authority": "TIA-222-H",
+    "source": "https://www.popprobe.com/checklist-library/telecommunications/tower-operations/telecom-cell-tower-inspection [web:19]",
+    "hasOfficialLink": true,
+    "lifecycle": "Inspection & Maintenance",
+    "priority": [
+      "Recurring"
+    ]
+  },
+  {
+    "id": "maintenance-logbook-routine-checks",
+    "category": "Maintenance",
+    "name": "Maintenance Logbook (Routine Checks)",
+    "description": "Daily/periodic checks.",
+    "authority": "Operator Policy",
+    "source": "Operator template",
+    "hasOfficialLink": false,
+    "lifecycle": "Inspection & Maintenance",
+    "priority": [
+      "Recurring"
+    ]
+  },
+  {
+    "id": "ups-battery-test-records",
+    "category": "Maintenance",
+    "name": "UPS Battery Test Records",
+    "description": "Quarterly/annual tests.",
+    "authority": "NESC",
+    "source": "https://www.nesc.org/",
+    "hasOfficialLink": true,
+    "lifecycle": "Inspection & Maintenance",
+    "priority": [
+      "Recurring"
+    ]
+  },
+  {
+    "id": "lightning-protection-system-test-records",
+    "category": "Maintenance",
+    "name": "Lightning Protection System Test Records",
+    "description": "Annual grounding tests.",
+    "authority": "NESC/UL96A",
+    "source": "https://www.ul.com/services/lightning-protection-system-certification",
+    "hasOfficialLink": true,
+    "lifecycle": "Inspection & Maintenance",
+    "priority": [
+      "Recurring"
+    ]
+  },
+  {
+    "id": "antenna-line-sweep-test-results",
+    "category": "Maintenance",
+    "name": "Antenna/Line Sweep Test Results",
+    "description": "Sweep tests for signal integrity.",
+    "authority": "TIA-329",
+    "source": "https://www.tiaonline.org/",
+    "hasOfficialLink": true,
+    "lifecycle": "Inspection & Maintenance",
+    "priority": [
+      "Common"
+    ]
+  },
+  {
+    "id": "ice-bridge-equipment-shelf-inspection-logs",
+    "category": "Maintenance",
+    "name": "Ice Bridge/Equipment Shelf Inspection Logs",
+    "description": "Visual checks.",
+    "authority": "Operator",
+    "source": "nan",
+    "hasOfficialLink": false,
+    "lifecycle": "Inspection & Maintenance",
+    "priority": [
+      "Recurring"
+    ]
+  },
+  {
+    "id": "post-storm-event-damage-assessment",
+    "category": "Maintenance",
+    "name": "Post-Storm/Event Damage Assessment",
+    "description": "After events.",
+    "authority": "Operator",
+    "source": "nan",
+    "hasOfficialLink": false,
+    "lifecycle": "Inspection & Maintenance",
+    "priority": [
+      "Common"
+    ]
+  },
+  {
+    "id": "annual-structural-mapping-report",
+    "category": "Maintenance",
+    "name": "Annual Structural Mapping Report",
+    "description": "Annual mapping.",
+    "authority": "TIA-222",
+    "source": "TIA",
+    "hasOfficialLink": false,
+    "lifecycle": "Inspection & Maintenance",
+    "priority": [
+      "Recurring"
+    ]
+  },
+  {
+    "id": "visual-inspection-checklist",
+    "category": "Inspections",
+    "name": "Visual Inspection Checklist",
+    "description": "Visual structural check.",
+    "authority": "TIA-222",
+    "source": "https://www.cityofvancouver.us/business/building-construction/commercial-building-permits/commercial-cell-tower-checklist/ [web:16]",
+    "hasOfficialLink": true,
+    "lifecycle": "Inspection & Maintenance",
+    "priority": [
+      "Recurring"
+    ]
+  },
+  {
+    "id": "drone-non-destructive-testing-ndt-reports",
+    "category": "Inspections",
+    "name": "Drone/Non-Destructive Testing (NDT) Reports",
+    "description": "Modern inspection methods.",
+    "authority": "ASTM",
+    "source": "https://voliro.com/blog/cell-tower-maintenance/ [web:18]",
+    "hasOfficialLink": true,
+    "lifecycle": "Inspection & Maintenance",
+    "priority": [
+      "Recurring"
+    ]
+  },
+  {
+    "id": "climber-safety-certification-logs",
+    "category": "Inspections",
+    "name": "Climber Safety Certification Logs",
+    "description": "Training records.",
+    "authority": "OSHA 1926.451",
+    "source": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.451",
+    "hasOfficialLink": true,
+    "lifecycle": "Inspection & Maintenance",
+    "priority": [
+      "Critical",
+      "Recurring"
+    ]
+  },
+  {
+    "id": "fall-protection-and-osha-compliance-records",
+    "category": "Inspections",
+    "name": "Fall Protection and OSHA Compliance Records",
+    "description": "Safety gear logs.",
+    "authority": "OSHA",
+    "source": "OSHA",
+    "hasOfficialLink": false,
+    "lifecycle": "Inspection & Maintenance",
+    "priority": [
+      "Critical",
+      "Recurring"
+    ]
+  },
+  {
+    "id": "rf-hazard-warning-signage-verification",
+    "category": "Inspections",
+    "name": "RF Hazard Warning Signage Verification",
+    "description": "Signage compliance.",
+    "authority": "FCC",
+    "source": "FCC signage req",
+    "hasOfficialLink": false,
+    "lifecycle": "Inspection & Maintenance",
+    "priority": [
+      "Critical"
+    ]
+  },
+  {
+    "id": "fcc-form-601-license-application",
+    "category": "Compliance/Reporting",
+    "name": "FCC Form 601 (License Application)",
+    "description": "Spectrum license.",
+    "authority": "FCC",
+    "source": "https://www.fcc.gov/wireless/form-601",
+    "hasOfficialLink": true,
+    "lifecycle": "Ongoing Compliance & Reporting",
+    "priority": [
+      "Critical"
+    ]
+  },
+  {
+    "id": "fcc-antenna-structure-registration-form-854",
+    "category": "Compliance/Reporting",
+    "name": "FCC Antenna Structure Registration Form 854",
+    "description": "ASR form.",
+    "authority": "FCC",
+    "source": "https://www.fcc.gov/wireless/form-854",
+    "hasOfficialLink": true,
+    "lifecycle": "Ongoing Compliance & Reporting",
+    "priority": [
+      "Critical"
+    ]
+  },
+  {
+    "id": "annual-ownership-report-fcc-form-602",
+    "category": "Compliance/Reporting",
+    "name": "Annual Ownership Report (FCC Form 602)",
+    "description": "Ownership updates.",
+    "authority": "FCC",
+    "source": "https://www.fcc.gov/wireless/form-602",
+    "hasOfficialLink": true,
+    "lifecycle": "Ongoing Compliance & Reporting",
+    "priority": [
+      "Critical",
+      "Recurring"
+    ]
+  },
+  {
+    "id": "construction-notification-fcc-form-600",
+    "category": "Compliance/Reporting",
+    "name": "Construction Notification (FCC Form 600)",
+    "description": "Notify FCC of build.",
+    "authority": "FCC",
+    "source": "https://www.fcc.gov/wireless/form-600",
+    "hasOfficialLink": true,
+    "lifecycle": "Ongoing Compliance & Reporting",
+    "priority": [
+      "Critical"
+    ]
+  },
+  {
+    "id": "rf-device-certification-fcc-id-docs",
+    "category": "Compliance/Reporting",
+    "name": "RF Device Certification (FCC ID docs)",
+    "description": "Equipment certs.",
+    "authority": "FCC",
+    "source": "https://www.fcc.gov/oet/ea/fccid",
+    "hasOfficialLink": true,
+    "lifecycle": "Ongoing Compliance & Reporting",
+    "priority": [
+      "Critical"
+    ]
+  },
+  {
+    "id": "access-logbook",
+    "category": "Operational",
+    "name": "Access Logbook",
+    "description": "Visitor access records.",
+    "authority": "Operator",
+    "source": "nan",
+    "hasOfficialLink": false,
+    "lifecycle": "Operations",
+    "priority": [
+      "Recurring"
+    ]
+  },
+  {
+    "id": "utility-easement-agreements",
+    "category": "Operational",
+    "name": "Utility Easement Agreements",
+    "description": "Utility rights.",
+    "authority": "Local",
+    "source": "Varies",
+    "hasOfficialLink": false,
+    "lifecycle": "Operations",
+    "priority": [
+      "Local-jurisdiction"
+    ]
+  },
+  {
+    "id": "neighbor-notification-records",
+    "category": "Operational",
+    "name": "Neighbor Notification Records",
+    "description": "Local notices.",
+    "authority": "Local",
+    "source": "Local",
+    "hasOfficialLink": false,
+    "lifecycle": "Operations",
+    "priority": [
+      "Local-jurisdiction"
+    ]
+  },
+  {
+    "id": "decommissioning-plan",
+    "category": "Operational",
+    "name": "Decommissioning Plan",
+    "description": "End-of-life plan.",
+    "authority": "Local/FCC",
+    "source": "FCC decommissioning policy",
+    "hasOfficialLink": false,
+    "lifecycle": "Operations",
+    "priority": [
+      "Critical",
+      "Local-jurisdiction"
+    ]
+  },
+  {
+    "id": "as-built-drawings",
+    "category": "Operational",
+    "name": "As-Built Drawings",
+    "description": "Final construction docs.",
+    "authority": "Engineer",
+    "source": "nan",
+    "hasOfficialLink": false,
+    "lifecycle": "Operations",
+    "priority": [
+      "Common"
+    ]
+  },
+  {
+    "id": "inventory-list-of-equipment",
+    "category": "Operational",
+    "name": "Inventory List of Equipment",
+    "description": "Equipment on site.",
+    "authority": "Operator",
+    "source": "nan",
+    "hasOfficialLink": false,
+    "lifecycle": "Operations",
+    "priority": [
+      "Common"
+    ]
+  }
+];
+
+    const state = {
+      search: '',
+      category: 'All',
+      lifecycle: 'All',
+      officialOnly: false,
+      priorities: new Set()
+    };
+
+    const els = {
+      searchInput: document.getElementById('searchInput'),
+      categorySelect: document.getElementById('categorySelect'),
+      lifecycleSelect: document.getElementById('lifecycleSelect'),
+      clearBtn: document.getElementById('clearBtn'),
+      cards: document.getElementById('cards'),
+      emptyState: document.getElementById('emptyState'),
+      resultsMeta: document.getElementById('resultsMeta'),
+      categoryChips: document.getElementById('categoryChips'),
+      priorityFilters: document.getElementById('priorityFilters'),
+      officialOnly: document.getElementById('officialOnly'),
+      statDocs: document.getElementById('stat-docs'),
+      statCats: document.getElementById('stat-cats'),
+      statLinks: document.getElementById('stat-links'),
+      dialog: document.getElementById('docDialog'),
+      dialogTitle: document.getElementById('dialogTitle'),
+      dialogCategory: document.getElementById('dialogCategory'),
+      dialogDescription: document.getElementById('dialogDescription'),
+      dialogMeta: document.getElementById('dialogMeta'),
+      dialogSourceWrap: document.getElementById('dialogSourceWrap'),
+      closeDialogBtn: document.getElementById('closeDialogBtn'),
+      copyLinkBtn: document.getElementById('copy-link-btn')
+    };
+
+    const categories = ['All', ...new Set(DOCS.map(d => d.category))];
+    const lifecycles = ['All', ...new Set(DOCS.map(d => d.lifecycle))];
+    const priorities = ['Critical', 'Recurring', 'Local-jurisdiction', 'Common'];
+
+    function populateSelect(select, values) {
+      select.innerHTML = values.map(v => `<option value="${v}">${v}</option>`).join('');
+    }
+
+    function renderChips() {
+      els.categoryChips.innerHTML = categories.map(category => `
+        <button class="chip ${state.category === category ? 'active' : ''}" data-category="${category}" type="button">${category}</button>
+      `).join('');
+      els.categoryChips.querySelectorAll('[data-category]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.category = btn.dataset.category;
+          els.categorySelect.value = state.category;
+          render();
+          document.getElementById('library').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    }
+
+    function renderPriorityFilters() {
+      els.priorityFilters.innerHTML = priorities.map(priority => `
+        <label class="check">
+          <input type="checkbox" value="${priority}" ${state.priorities.has(priority) ? 'checked' : ''} />
+          <span>${priority}</span>
+        </label>
+      `).join('');
+      els.priorityFilters.querySelectorAll('input[type="checkbox"]').forEach(input => {
+        input.addEventListener('change', () => {
+          if (input.checked) state.priorities.add(input.value);
+          else state.priorities.delete(input.value);
+          render();
+        });
+      });
+    }
+
+    function badgeClass(label) {
+      if (label === 'Critical') return 'pill critical';
+      if (label === 'Recurring') return 'pill recurring';
+      if (label === 'Local-jurisdiction') return 'pill local';
+      return 'pill';
+    }
+
+    function matches(doc) {
+      const haystack = `${doc.name} ${doc.description} ${doc.authority} ${doc.category} ${doc.lifecycle}`.toLowerCase();
+      const searchOk = !state.search || haystack.includes(state.search);
+      const categoryOk = state.category === 'All' || doc.category === state.category;
+      const lifecycleOk = state.lifecycle === 'All' || doc.lifecycle === state.lifecycle;
+      const sourceOk = !state.officialOnly || doc.hasOfficialLink;
+      const priorityOk = state.priorities.size === 0 || [...state.priorities].every(p => doc.priority.includes(p));
+      return searchOk && categoryOk && lifecycleOk && sourceOk && priorityOk;
+    }
+
+    function renderCards(items) {
+      els.cards.innerHTML = items.map(doc => `
+        <article class="panel doc-card" data-id="${doc.id}">
+          <div class="doc-top">
+            <div>
+              <div class="tiny">${doc.category} · ${doc.lifecycle}</div>
+              <h3>${doc.name}</h3>
+            </div>
+            <span class="pill">${doc.authority}</span>
+          </div>
+          <p>${doc.description}</p>
+          <div class="meta">
+            ${doc.priority.map(label => `<span class="${badgeClass(label)}">${label}</span>`).join('')}
+            <span class="pill">${doc.hasOfficialLink ? 'Official source available' : 'Local source required / not linked'}</span>
+          </div>
+          <div class="doc-actions">
+            <button class="button secondary" type="button">View details</button>
+            ${doc.hasOfficialLink
+              ? `<a class="button primary" href="${doc.source}" target="_blank" rel="noreferrer noopener">Official source</a>`
+              : `<span class="tiny">Source: ${doc.source}</span>`}
+          </div>
+        </article>
+      `).join('');
+
+      els.cards.querySelectorAll('[data-id]').forEach(card => {
+        card.addEventListener('click', (event) => {
+          const ignore = event.target.closest('a');
+          if (ignore) return;
+          openDoc(card.dataset.id);
+        });
+      });
+    }
+
+    function openDoc(id) {
+      const doc = DOCS.find(item => item.id === id);
+      if (!doc) return;
+      els.dialogCategory.textContent = `${doc.category} · ${doc.lifecycle}`;
+      els.dialogTitle.textContent = doc.name;
+      els.dialogDescription.textContent = doc.description;
+      els.dialogMeta.innerHTML = `
+        <span class="pill">${doc.authority}</span>
+        ${doc.priority.map(label => `<span class="${badgeClass(label)}">${label}</span>`).join('')}
+      `;
+      els.dialogSourceWrap.innerHTML = doc.hasOfficialLink
+        ? `<a class="button primary" href="${doc.source}" target="_blank" rel="noreferrer noopener">Open official source</a>`
+        : `<div class="pill">Source note: ${doc.source}</div>`;
+      els.dialog.showModal();
+    }
+
+    function render() {
+      const items = DOCS.filter(matches);
+      renderChips();
+      renderPriorityFilters();
+      renderCards(items);
+      els.emptyState.hidden = items.length !== 0;
+      els.resultsMeta.textContent = `${items.length} of ${DOCS.length} documents shown`;
+    }
+
+    function clearAll() {
+      state.search = '';
+      state.category = 'All';
+      state.lifecycle = 'All';
+      state.officialOnly = false;
+      state.priorities = new Set();
+      els.searchInput.value = '';
+      els.categorySelect.value = 'All';
+      els.lifecycleSelect.value = 'All';
+      els.officialOnly.checked = false;
+      render();
+    }
+
+    function init() {
+      populateSelect(els.categorySelect, categories);
+      populateSelect(els.lifecycleSelect, lifecycles);
+
+      els.statDocs.textContent = DOCS.length;
+      els.statCats.textContent = new Set(DOCS.map(d => d.category)).size;
+      els.statLinks.textContent = DOCS.filter(d => d.hasOfficialLink).length;
+
+      els.searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value.trim().toLowerCase();
+        render();
+      });
+
+      els.categorySelect.addEventListener('change', (e) => {
+        state.category = e.target.value;
+        render();
+      });
+
+      els.lifecycleSelect.addEventListener('change', (e) => {
+        state.lifecycle = e.target.value;
+        render();
+      });
+
+      els.officialOnly.addEventListener('change', (e) => {
+        state.officialOnly = e.target.checked;
+        render();
+      });
+
+      els.clearBtn.addEventListener('click', clearAll);
+      els.closeDialogBtn.addEventListener('click', () => els.dialog.close());
+      els.dialog.addEventListener('click', (e) => {
+        const rect = els.dialog.getBoundingClientRect();
+        const inside = (
+          e.clientX >= rect.left &&
+          e.clientX <= rect.right &&
+          e.clientY >= rect.top &&
+          e.clientY <= rect.bottom
+        );
+        if (!inside) els.dialog.close();
+      });
+
+      els.copyLinkBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          els.copyLinkBtn.textContent = 'Link copied';
+          setTimeout(() => els.copyLinkBtn.textContent = 'Copy page link', 1400);
+        } catch {
+          els.copyLinkBtn.textContent = 'Copy failed';
+          setTimeout(() => els.copyLinkBtn.textContent = 'Copy page link', 1400);
+        }
+      });
+
+      render();
+    }
+
+    init();
+  </script>
+</body>
+</html>

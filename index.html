@@ -1,894 +1,780 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>US Cell Tower Documentation Guide</title>
-<style>
-  :root {
-    --bg: #f5f7fb;
-    --panel: #ffffff;
-    --panel-2: #f8fafc;
-    --text: #102033;
-    --muted: #64748b;
-    --line: #dbe3ef;
-    --accent: #0f4c81;
-    --good: #25603f;
-    --warn: #9a6700;
-    --bad: #a32020;
-    --soft-red: #fff1f1;
-    --soft-yellow: #fff8e8;
-    --soft-blue: #eef6ff;
-    --soft-green: #eefaf2;
-    --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    background: linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
-    color: var(--text);
-  }
-  a { color: var(--accent); text-decoration: none; }
-  .wrap { max-width: 1440px; margin: 0 auto; padding: 24px; }
-  .hero {
-    background: linear-gradient(135deg, #0f2840 0%, #123f69 55%, #175e9d 100%);
-    color: #fff;
-    border-radius: 26px;
-    box-shadow: var(--shadow);
-    padding: 32px;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero::after {
-    content: "";
-    position: absolute;
-    width: 420px; height: 420px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.08);
-    right: -120px; top: -120px;
-  }
-  .eyebrow {
-    font-size: 12px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    opacity: 0.8;
-    margin-bottom: 10px;
-  }
-  h1 {
-    margin: 0 0 10px;
-    font-size: clamp(2rem, 4vw, 3.4rem);
-    line-height: 1.02;
-    max-width: 850px;
-  }
-  .hero p {
-    margin: 0;
-    max-width: 900px;
-    color: rgba(255,255,255,0.9);
-    font-size: 1.06rem;
-    line-height: 1.55;
-  }
-  .quick-stats {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
-    margin-top: 22px;
-  }
-  .stat {
-    background: rgba(255,255,255,0.11);
-    border: 1px solid rgba(255,255,255,0.16);
-    padding: 14px 16px;
-    border-radius: 16px;
-    backdrop-filter: blur(6px);
-  }
-  .stat strong { display:block; font-size: 1.4rem; margin-bottom: 4px; }
-  .layout {
-    display: grid;
-    grid-template-columns: 330px minmax(0, 1fr);
-    gap: 22px;
-    margin-top: 22px;
-    align-items: start;
-  }
-  .panel {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 22px;
-    box-shadow: var(--shadow);
-  }
-  .sidebar {
-    position: sticky; top: 18px;
-    padding: 18px;
-  }
-  .section-title {
-    margin: 0 0 12px;
-    font-size: 0.95rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-  }
-  .field, .select, .button {
-    width: 100%;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: #fff;
-    color: var(--text);
-    font: inherit;
-  }
-  .field, .select { padding: 12px 14px; }
-  .button {
-    padding: 12px 14px;
-    cursor: pointer;
-    transition: 0.2s ease;
-  }
-  .button:hover { transform: translateY(-1px); }
-  .button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .button.secondary { background: var(--panel-2); }
-  .button.ghost { background: transparent; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip {
-    border: 1px solid var(--line);
-    background: var(--panel-2);
-    color: var(--text);
-    border-radius: 999px;
-    padding: 8px 12px;
-    font-size: 0.92rem;
-    cursor: pointer;
-  }
-  .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .stack > * + * { margin-top: 14px; }
-  .wizard { padding: 20px; }
-  .wizard-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-  .wizard-card { border: 1px solid var(--line); border-radius: 16px; padding: 14px; background: linear-gradient(180deg, #fff, #f8fbff); }
-  .wizard-card h3 { margin: 0 0 4px; font-size: 1rem; }
-  .wizard-card p { margin: 0; color: var(--muted); font-size: 0.93rem; }
-  .topbar { padding: 18px 20px 6px; display: flex; justify-content: space-between; gap: 16px; align-items: center; flex-wrap: wrap; }
-  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-  .content { padding: 0 20px 20px; }
-  .info-strip {
-    background: var(--soft-blue);
-    border: 1px solid #cfe4ff;
-    color: #15406d;
-    border-radius: 16px;
-    padding: 14px 16px;
-    margin-bottom: 16px;
-    line-height: 1.45;
-  }
-  .results-head { display:flex; justify-content:space-between; gap:16px; align-items:center; margin-bottom: 14px; flex-wrap: wrap; }
-  .legend { display:flex; gap:10px; flex-wrap:wrap; color:var(--muted); font-size:0.92rem; }
-  .legend span { display:inline-flex; align-items:center; gap:6px; }
-  .dot { width:10px; height:10px; border-radius:50%; display:inline-block; }
-  .grid { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .card {
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    background: #fff;
-    padding: 18px;
-    display:flex;
-    flex-direction:column;
-    gap: 12px;
-    min-height: 260px;
-  }
-  .card h3 { margin:0; font-size:1.08rem; line-height:1.25; }
-  .muted { color: var(--muted); }
-  .meta { display:flex; flex-wrap:wrap; gap:8px; }
-  .pill { display:inline-flex; align-items:center; gap:6px; border-radius:999px; padding: 6px 10px; font-size: 0.82rem; border:1px solid var(--line); background: var(--panel-2); }
-  .risk-Critical { background: var(--soft-red); border-color: #ffd5d5; color: var(--bad); }
-  .risk-High { background: var(--soft-yellow); border-color: #f0ddb2; color: var(--warn); }
-  .risk-Medium { background: var(--soft-blue); border-color: #cfe4ff; color: #15406d; }
-  .risk-Conditional, .risk-Informational { background: var(--soft-green); border-color: #cfead9; color: var(--good); }
-  .card p { margin: 0; line-height: 1.5; color: #203040; }
-  .spacer { flex:1; }
-  .actions { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
-  .link-btn { display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #fff; color: var(--text); cursor:pointer; }
-  .link-btn.primary { background: var(--accent); color:#fff; border-color: var(--accent); }
-  .table-wrap { border:1px solid var(--line); border-radius: 18px; overflow: auto; background:#fff; margin-top:18px; }
-  table { width:100%; border-collapse: collapse; min-width: 780px; }
-  th, td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 0.95rem; }
-  th { background: #f8fbff; color: var(--muted); font-weight: 600; position: sticky; top: 0; z-index: 1; }
-  .check-item { display:flex; gap:10px; align-items:flex-start; padding: 10px 0; border-bottom: 1px dashed var(--line); }
-  .small { font-size:0.9rem; }
-  .footer-note { margin-top: 18px; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
-  dialog { border: none; border-radius: 22px; padding: 0; max-width: 860px; width: calc(100% - 30px); box-shadow: 0 24px 80px rgba(0,0,0,0.25); }
-  dialog::backdrop { background: rgba(15,23,42,0.56); backdrop-filter: blur(4px); }
-  .modal { padding: 22px; }
-  .modal-head { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
-  .modal-grid { display:grid; grid-template-columns: 1.25fr 0.95fr; gap:18px; margin-top: 16px; }
-  .box { border:1px solid var(--line); border-radius: 16px; padding: 14px; background: var(--panel-2); }
-  .kicker { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 8px; }
-  .empty { border: 1px dashed var(--line); border-radius: 18px; padding: 32px 20px; text-align:center; background: var(--panel-2); color: var(--muted); }
-  .toggle-row { display:flex; gap:8px; flex-wrap:wrap; }
-  .split { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  @media (max-width: 1120px) {
-    .layout { grid-template-columns: 1fr; }
-    .sidebar { position: static; }
-    .grid { grid-template-columns: 1fr; }
-    .wizard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .modal-grid { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 720px) {
-    .wrap { padding: 14px; }
-    .hero { padding: 22px; border-radius: 20px; }
-    .quick-stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
-    .wizard-grid { grid-template-columns: 1fr; }
-    .split { grid-template-columns: 1fr; }
-  }
-  @media print {
-    .hero, .sidebar, .topbar, .toolbar, .actions, dialog { display:none !important; }
-    body { background: #fff; }
-    .panel { box-shadow:none; border:0; }
-    .grid { grid-template-columns: 1fr; }
-    .card { break-inside: avoid; }
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compliance Vault Mockup</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --panel: #ffffff;
+      --panel-2: #f2f5fa;
+      --text: #172033;
+      --muted: #667089;
+      --line: #dde4ef;
+      --blue: #1f5eff;
+      --blue-soft: #eaf0ff;
+      --green: #127a50;
+      --green-soft: #e8f7f0;
+      --amber: #9a6400;
+      --amber-soft: #fff4dc;
+      --red: #a22a2a;
+      --red-soft: #fdecec;
+      --shadow: 0 10px 30px rgba(19, 33, 68, 0.08);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .app {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+    .sidebar {
+      background: #0f1728;
+      color: #eaf0ff;
+      padding: 24px 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: .02em;
+      margin-bottom: 6px;
+    }
+    .subbrand {
+      color: #9fb0d7;
+      font-size: .92rem;
+      margin-bottom: 24px;
+    }
+    .nav h4 {
+      margin: 20px 0 10px;
+      font-size: .8rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: #89a0d7;
+    }
+    .nav button {
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      padding: 11px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: .96rem;
+      margin-bottom: 6px;
+    }
+    .nav button.active,
+    .nav button:hover { background: rgba(255,255,255,.08); }
+    .content {
+      padding: 28px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #f9fbff 0%, #eef4ff 100%);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 10px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      border-radius: 999px;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    h1, h2, h3, h4, p { margin-top: 0; }
+    .hero h1 { font-size: 2rem; margin-bottom: 10px; }
+    .hero p { color: var(--muted); max-width: 880px; }
+    .hero-actions, .filters, .pill-row, .toolbar { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn, .pill, .tag {
+      border-radius: 999px;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn.primary { background: var(--blue); border-color: var(--blue); color: white; }
+    .btn.soft { background: var(--blue-soft); border-color: transparent; color: var(--blue); }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin: 18px 0 24px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.25fr .95fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .metric {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .muted { color: var(--muted); }
+    .search {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      font-size: 1rem;
+      background: white;
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+    .doc-list { display: grid; gap: 14px; }
+    .doc-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .doc-top, .row-between { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+    .doc-top h3 { margin-bottom: 8px; font-size: 1.05rem; }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .badge {
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: .78rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .risk-critical { background: var(--red-soft); color: var(--red); }
+    .risk-high { background: #fff2e7; color: #aa5600; }
+    .risk-medium { background: var(--amber-soft); color: var(--amber); }
+    .risk-low { background: var(--green-soft); color: var(--green); }
+    .status-missing { background: var(--red-soft); color: var(--red); }
+    .status-uploaded { background: var(--amber-soft); color: var(--amber); }
+    .status-approved { background: var(--green-soft); color: var(--green); }
+    .tiny { font-size: .86rem; }
+    .doc-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .link-btn {
+      text-decoration: none;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-weight: 600;
+      background: white;
+      display: inline-block;
+    }
+    .wizard-step {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel-2);
+      margin-bottom: 12px;
+    }
+    .wizard-step label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    select {
+      width: 100%;
+      padding: 12px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: white;
+      font-size: .96rem;
+    }
+    .checklist {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .check-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+    .upload-box {
+      border: 2px dashed #c9d5ea;
+      padding: 18px;
+      border-radius: 16px;
+      background: #fbfcff;
+      text-align: center;
+    }
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .94rem;
+    }
+    .table th, .table td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+    .event {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: white;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .small { font-size: .83rem; }
+    .relationship-box {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fcfdff;
+    }
+    @media (max-width: 1080px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 860px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar {
+        height: auto;
+        position: static;
+      }
+      .content { padding: 16px; }
+      .hero h1 { font-size: 1.55rem; }
+    }
+    @media print {
+      .sidebar, .hero-actions, .nav, .btn, .link-btn { display: none !important; }
+      .app { display: block; }
+      .section { display: block !important; }
+      body { background: white; }
+      .card, .doc-card, .event { box-shadow: none; }
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <section class="hero">
-    <div class="eyebrow">Deployable GitHub Pages reference tool</div>
-    <h1>US Cell Tower Documentation Guide</h1>
-    <p>Search, filter, score, and export the document set typically used across site acquisition, permitting, construction, operations, inspection, and compliance workflows. This version adds project-stage logic, a “what do I need?” wizard, risk scoring, document relationships, state-level notes, smarter search, and an exportable project checklist.</p>
-    <div class="quick-stats">
-      <div class="stat"><strong id="statDocs">39</strong><span>documents in library</span></div>
-      <div class="stat"><strong>7</strong><span>project stages</span></div>
-      <div class="stat"><strong>10</strong><span>state note overlays</span></div>
-      <div class="stat"><strong>100%</strong><span>static HTML, no backend</span></div>
-    </div>
-  </section>
-
-  <div class="layout">
-    <aside class="panel sidebar stack">
-      <div>
-        <h2 class="section-title">Smarter search</h2>
-        <input id="searchInput" class="field" type="text" placeholder='Try: "new macro tower in Texas" or "FAA requirements"' />
-      </div>
-      <div>
-        <h2 class="section-title">Project stage</h2>
-        <div id="stageChips" class="chips"></div>
-      </div>
-      <div>
-        <h2 class="section-title">Category</h2>
-        <div id="categoryChips" class="chips"></div>
-      </div>
-      <div class="split">
-        <div>
-          <h2 class="section-title">Tower type</h2>
-          <select id="towerType" class="select">
-            <option value="">All tower types</option>
-            <option value="macro">Macro</option>
-            <option value="small cell">Small cell</option>
-            <option value="rooftop">Rooftop</option>
-          </select>
-        </div>
-        <div>
-          <h2 class="section-title">Build type</h2>
-          <select id="buildType" class="select">
-            <option value="">All build types</option>
-            <option value="new">New build</option>
-            <option value="modification">Modification</option>
-          </select>
-        </div>
-      </div>
-      <div class="split">
-        <div>
-          <h2 class="section-title">State</h2>
-          <select id="stateSelect" class="select">
-            <option value="">All states</option>
-            <option value="CA">California</option>
-            <option value="TX">Texas</option>
-            <option value="NY">New York</option>
-            <option value="FL">Florida</option>
-            <option value="IL">Illinois</option>
-            <option value="WA">Washington</option>
-            <option value="CO">Colorado</option>
-            <option value="GA">Georgia</option>
-            <option value="NC">North Carolina</option>
-            <option value="AZ">Arizona</option>
-          </select>
-        </div>
-        <div>
-          <h2 class="section-title">Risk</h2>
-          <select id="riskSelect" class="select">
-            <option value="">All risk levels</option>
-            <option value="Critical">Critical</option>
-            <option value="High">High</option>
-            <option value="Medium">Medium</option>
-            <option value="Conditional">Conditional</option>
-            <option value="Informational">Informational</option>
-          </select>
-        </div>
-      </div>
-      <div class="toggle-row">
-        <button class="button secondary" id="showChecklist">Saved checklist</button>
-        <button class="button ghost" id="clearFilters">Reset filters</button>
-      </div>
-      <div class="footer-note">
-        This tool is informational. Local land-use, construction, FAA/FCC, OSHA, environmental, lease, and utility rules can change. Final requirements depend on structure type, height, corridor, municipal practice, and the exact site facts.
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">Compliance Vault</div>
+      <div class="subbrand">Mockup: guidance + records + audit trail</div>
+      <div class="nav">
+        <h4>Platform</h4>
+        <button class="nav-btn active" data-section="overview">Overview</button>
+        <button class="nav-btn" data-section="library">Requirements Library</button>
+        <button class="nav-btn" data-section="workspace">Project Workspace</button>
+        <button class="nav-btn" data-section="audit">Audit & Chain Proof</button>
+        <h4>Views</h4>
+        <button class="nav-btn" data-section="journey">End-to-End User Journey</button>
       </div>
     </aside>
 
-    <main class="panel">
-      <section class="wizard">
-        <div class="results-head">
-          <div>
-            <div class="section-title">What do I need?</div>
-            <h2 style="margin:0 0 6px;">Project wizard</h2>
-            <div class="muted">Set project conditions and the tool will highlight the likely critical path and related documents.</div>
+    <main class="content">
+      <section class="hero">
+        <div class="eyebrow">Combined product mockup</div>
+        <h1>One interface that tells users what records they need and manages those records once uploaded.</h1>
+        <p>This HTML mockup shows the two halves working together: a requirements intelligence layer that guides the user, and a project workspace that stores documents, tracks approvals, versions files, and anchors immutable proof records.</p>
+        <div class="hero-actions">
+          <button class="btn primary" onclick="showSection('library')">View requirements layer</button>
+          <button class="btn soft" onclick="showSection('workspace')">View records workspace</button>
+          <button class="btn" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </section>
+
+      <section id="overview" class="section active">
+        <div class="grid-3">
+          <div class="card">
+            <div class="muted small">Requirements Intelligence</div>
+            <div class="metric">39</div>
+            <div class="muted">Canonical document types in the library</div>
           </div>
-          <div class="toolbar">
-            <button class="button primary" id="runWizard">Generate recommended checklist</button>
-            <button class="button secondary" id="exportCsv">Export checklist CSV</button>
-            <button class="button secondary" id="printChecklist">Print / Save PDF</button>
+          <div class="card">
+            <div class="muted small">Project Workspace</div>
+            <div class="metric">12</div>
+            <div class="muted">Documents currently tracked for this demo project</div>
+          </div>
+          <div class="card">
+            <div class="muted small">Audit Integrity</div>
+            <div class="metric">6</div>
+            <div class="muted">Anchored proof events with immutable references</div>
           </div>
         </div>
-        <div class="wizard-grid">
-          <div class="wizard-card">
-            <h3>1. Tower type</h3>
-            <p>Macro, small cell, or rooftop. This changes federal and engineering triggers.</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2>How the combined platform works</h2>
+            <div class="timeline">
+              <div class="event"><strong>1. Guidance</strong><br><span class="muted">The user searches requirements, browses lifecycle stages, and runs a wizard to determine what documents are needed for a tower project.</span></div>
+              <div class="event"><strong>2. Project creation</strong><br><span class="muted">The platform converts that guidance into a project-specific checklist based on tower type, state, stage, and project scope.</span></div>
+              <div class="event"><strong>3. Record keeping</strong><br><span class="muted">Users upload files into known requirement slots, creating cleaner data and less document chaos.</span></div>
+              <div class="event"><strong>4. Review workflow</strong><br><span class="muted">Reviewers approve, reject, request updates, and assign responsibilities. Every action is logged.</span></div>
+              <div class="event"><strong>5. Audit trail</strong><br><span class="muted">Each version gets a hash, timestamp, uploader identity, and proof reference. Prior versions remain visible.</span></div>
+            </div>
           </div>
-          <div class="wizard-card">
-            <h3>2. Build type</h3>
-            <p>New builds need a broader package than simple modifications.</p>
-          </div>
-          <div class="wizard-card">
-            <h3>3. State overlay</h3>
-            <p>Basic state annotations show where permitting and environmental friction commonly increases.</p>
-          </div>
-          <div class="wizard-card">
-            <h3>4. Stage focus</h3>
-            <p>Jump straight into site acquisition, permitting, construction, operations, inspection, or compliance.</p>
+
+          <div class="card">
+            <h2>Combined value proposition</h2>
+            <div class="relationship-box"><strong>Knowledge layer:</strong> what is required, why it matters, and how records relate.</div>
+            <br>
+            <div class="relationship-box"><strong>Execution layer:</strong> upload, store, review, version, and manage those same records.</div>
+            <br>
+            <div class="relationship-box"><strong>Integrity layer:</strong> hash records, anchor proof events, and export an auditable package.</div>
+            <br>
+            <div class="muted tiny">This is a mockup only. It shows product behavior, not a working backend or live blockchain integration.</div>
           </div>
         </div>
       </section>
 
-      <div class="topbar">
-        <div>
-          <div class="section-title">Library output</div>
-          <h2 style="margin:0;">Ranked results</h2>
+      <section id="library" class="section">
+        <div class="card" style="margin-bottom:16px;">
+          <h2>Requirements Library</h2>
+          <p class="muted">This is the guidance layer. Users search, filter, and understand document requirements before they start uploading anything.</p>
+          <input id="searchInput" class="search" placeholder="Search by document, authority, stage, state, or natural phrase like 'FAA for new tower in Texas'" />
+          <div class="filters" style="margin-top:12px;">
+            <button class="pill" data-stage="All">All stages</button>
+            <button class="pill" data-stage="Site Acquisition">Site Acquisition</button>
+            <button class="pill" data-stage="Permitting">Permitting</button>
+            <button class="pill" data-stage="Construction">Construction</button>
+            <button class="pill" data-stage="Operations">Operations</button>
+            <button class="pill" data-stage="Maintenance">Maintenance</button>
+          </div>
         </div>
-        <div class="toolbar">
-          <select id="sortSelect" class="select" style="min-width:220px;">
-            <option value="score">Sort by relevance</option>
-            <option value="risk">Sort by risk</option>
-            <option value="name">Sort by name</option>
-            <option value="stage">Sort by stage</option>
-          </select>
-          <button class="button secondary" id="toggleTable">Table view</button>
-        </div>
-      </div>
+        <div id="docList" class="doc-list"></div>
+      </section>
 
-      <section class="content">
-        <div id="stateNote" class="info-strip" style="display:none;"></div>
-        <div class="results-head">
+      <section id="workspace" class="section">
+        <div class="grid-2">
           <div>
-            <strong id="resultCount">0</strong> matching documents
-            <div class="muted small" id="resultSummary"></div>
+            <div class="card" style="margin-bottom:16px;">
+              <h2>Project setup wizard</h2>
+              <p class="muted">This converts the reference layer into a project-specific checklist.</p>
+              <div class="wizard-step">
+                <label for="towerType">Tower type</label>
+                <select id="towerType">
+                  <option>Macro Tower</option>
+                  <option>Small Cell</option>
+                  <option>Rooftop</option>
+                </select>
+              </div>
+              <div class="wizard-step">
+                <label for="projectState">State</label>
+                <select id="projectState">
+                  <option>Texas</option>
+                  <option>California</option>
+                  <option>New York</option>
+                  <option>Florida</option>
+                </select>
+              </div>
+              <div class="wizard-step">
+                <label for="projectScope">Project scope</label>
+                <select id="projectScope">
+                  <option>New Build</option>
+                  <option>Modification</option>
+                </select>
+              </div>
+              <div class="wizard-step">
+                <label for="projectStage">Current stage</label>
+                <select id="projectStage">
+                  <option>Permitting</option>
+                  <option>Site Acquisition</option>
+                  <option>Construction</option>
+                  <option>Operations</option>
+                  <option>Maintenance</option>
+                </select>
+              </div>
+              <div class="toolbar">
+                <button class="btn primary" onclick="buildChecklist()">Generate checklist</button>
+                <button class="btn" onclick="exportChecklist()">Export checklist CSV</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="row-between">
+                <div>
+                  <h2>Generated project checklist</h2>
+                  <p class="muted">Demo project: Westfield County Tower 14</p>
+                </div>
+                <span class="badge status-uploaded">7 uploaded / 12 required</span>
+              </div>
+              <div id="checklist" class="checklist"></div>
+            </div>
           </div>
-          <div class="legend">
-            <span><i class="dot" style="background:#d64040"></i> Critical</span>
-            <span><i class="dot" style="background:#c58a00"></i> High</span>
-            <span><i class="dot" style="background:#2b6cb0"></i> Medium</span>
-            <span><i class="dot" style="background:#23824d"></i> Conditional / informational</span>
+
+          <div>
+            <div class="card" style="margin-bottom:16px;">
+              <h2>Document upload & status panel</h2>
+              <div class="upload-box">
+                <strong>Drop files here</strong>
+                <div class="muted tiny" style="margin-top:8px;">Mockup only. In production, files would go to object storage, metadata to the database, and hashes to the proof engine.</div>
+              </div>
+              <div class="badges" style="margin-top:14px;">
+                <span class="badge status-approved">Approved</span>
+                <span class="badge status-uploaded">Uploaded / pending review</span>
+                <span class="badge status-missing">Missing</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2>Current project document register</h2>
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Document</th>
+                    <th>Status</th>
+                    <th>Owner</th>
+                    <th>Latest version</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>FAA Obstruction Evaluation Filing</td>
+                    <td><span class="badge status-approved">Approved</span></td>
+                    <td>Engineering</td>
+                    <td>v2</td>
+                  </tr>
+                  <tr>
+                    <td>FCC Antenna Structure Registration</td>
+                    <td><span class="badge status-uploaded">Pending review</span></td>
+                    <td>Compliance</td>
+                    <td>v1</td>
+                  </tr>
+                  <tr>
+                    <td>Zoning Approval Packet</td>
+                    <td><span class="badge status-missing">Missing</span></td>
+                    <td>Local Counsel</td>
+                    <td>—</td>
+                  </tr>
+                  <tr>
+                    <td>Lease Agreement</td>
+                    <td><span class="badge status-approved">Approved</span></td>
+                    <td>Site Acquisition</td>
+                    <td>v3</td>
+                  </tr>
+                  <tr>
+                    <td>Environmental Review</td>
+                    <td><span class="badge status-uploaded">Pending review</span></td>
+                    <td>Consultant</td>
+                    <td>v1</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
-        <div id="criticalPath" class="info-strip" style="display:none;"></div>
-        <div id="resultsGrid" class="grid"></div>
-        <div id="resultsTableWrap" class="table-wrap" style="display:none;"></div>
-        <div class="footer-note">Saved checklist is stored only in this browser. Exported files are generated locally on your device.</div>
+      </section>
+
+      <section id="audit" class="section">
+        <div class="grid-2">
+          <div class="card">
+            <h2>Audit trail</h2>
+            <div class="timeline">
+              <div class="event">
+                <strong>Lease Agreement v3 approved</strong><br>
+                <span class="muted">Approved by Sandra Lee · 2026-04-02 14:21 UTC</span><br>
+                <span class="mono small">SHA-256: 8dc31a9fe1a4...2f88c7bd</span>
+              </div>
+              <div class="event">
+                <strong>Environmental Review v1 uploaded</strong><br>
+                <span class="muted">Uploaded by Ryan Holt · 2026-04-02 13:06 UTC</span><br>
+                <span class="mono small">SHA-256: 294ab0fb4d9e...9a6ce110</span>
+              </div>
+              <div class="event">
+                <strong>FCC ASR filing v1 submitted for review</strong><br>
+                <span class="muted">Uploaded by Melissa Tran · 2026-04-01 16:40 UTC</span><br>
+                <span class="mono small">SHA-256: d0b912ceaf8d...8fd9010a</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>On-chain proof anchors</h2>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Event</th>
+                  <th>Anchor time</th>
+                  <th>Proof ref</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Lease Agreement v3 approval</td>
+                  <td>2026-04-02 14:22</td>
+                  <td class="mono">0x8d14...79ab</td>
+                </tr>
+                <tr>
+                  <td>Environmental Review v1 upload</td>
+                  <td>2026-04-02 13:07</td>
+                  <td class="mono">0x713e...c244</td>
+                </tr>
+                <tr>
+                  <td>FAA Filing v2 revision</td>
+                  <td>2026-03-29 10:15</td>
+                  <td class="mono">0x41cf...50d9</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="muted tiny">Correct production design: documents stay off-chain in object storage; only hashes and proof events are anchored on-chain.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="journey" class="section">
+        <div class="card">
+          <h2>End-to-end mock user journey</h2>
+          <div class="timeline">
+            <div class="event"><strong>Search:</strong> User types “New macro tower in Texas” in the library.</div>
+            <div class="event"><strong>Interpretation:</strong> The system infers state, stage, and likely FAA/FCC/zoning relevance.</div>
+            <div class="event"><strong>Checklist generation:</strong> A tailored list of required and conditional documents is generated.</div>
+            <div class="event"><strong>Workspace creation:</strong> The checklist becomes a project record with responsible owners and statuses.</div>
+            <div class="event"><strong>Upload and review:</strong> Teams upload versions, reviewers approve or reject, and dependencies stay visible.</div>
+            <div class="event"><strong>Proof and export:</strong> Each important event is hashed and anchored; the platform can produce an audit package.</div>
+          </div>
+        </div>
       </section>
     </main>
   </div>
-</div>
 
-<dialog id="detailDialog">
-  <div class="modal">
-    <div class="modal-head">
-      <div>
-        <div class="section-title">Document details</div>
-        <h2 id="modalTitle" style="margin:0 0 8px;"></h2>
-        <div id="modalMeta" class="meta"></div>
-      </div>
-      <button class="button ghost" id="closeModal" style="width:auto;">Close</button>
-    </div>
-    <div class="modal-grid">
-      <div class="box">
-        <div class="kicker">What this document does</div>
-        <p id="modalDescription"></p>
-        <div class="kicker" style="margin-top:14px;">Trigger conditions</div>
-        <p id="modalTriggers"></p>
-        <div class="kicker" style="margin-top:14px;">Relationships</div>
-        <div id="modalRelationships"></div>
-      </div>
-      <div class="box">
-        <div class="kicker">Practical fields</div>
-        <div id="modalFields" class="stack"></div>
-      </div>
-    </div>
-  </div>
-</dialog>
+  <script>
+    const docs = [
+      {
+        name: 'FAA Obstruction Evaluation Filing',
+        authority: 'FAA',
+        stage: 'Permitting',
+        risk: 'Critical',
+        state: 'All',
+        description: 'Required when structure height or location triggers FAA review for air navigation impacts.',
+        related: ['FCC Antenna Structure Registration', 'Engineering Drawings'],
+        status: 'Approved'
+      },
+      {
+        name: 'FCC Antenna Structure Registration',
+        authority: 'FCC',
+        stage: 'Permitting',
+        risk: 'High',
+        state: 'All',
+        description: 'Registration requirement for qualifying antenna structures, often tied to FAA determinations.',
+        related: ['FAA Obstruction Evaluation Filing'],
+        status: 'Uploaded'
+      },
+      {
+        name: 'Zoning Approval Packet',
+        authority: 'Local Jurisdiction',
+        stage: 'Permitting',
+        risk: 'Critical',
+        state: 'Texas',
+        description: 'Local zoning submission package covering site plans, notices, and hearing materials.',
+        related: ['Lease Agreement', 'Site Plan'],
+        status: 'Missing'
+      },
+      {
+        name: 'Lease Agreement',
+        authority: 'Private / Local',
+        stage: 'Site Acquisition',
+        risk: 'High',
+        state: 'All',
+        description: 'Underlying site control agreement defining location access and deployment rights.',
+        related: ['Zoning Approval Packet'],
+        status: 'Approved'
+      },
+      {
+        name: 'Environmental Review',
+        authority: 'NEPA / State / Local',
+        stage: 'Permitting',
+        risk: 'High',
+        state: 'California',
+        description: 'Environmental analysis and documentation, with heavier state overlays in certain jurisdictions.',
+        related: ['Historic Preservation Review'],
+        status: 'Uploaded'
+      },
+      {
+        name: 'Historic Preservation Review',
+        authority: 'Federal / State',
+        stage: 'Permitting',
+        risk: 'Medium',
+        state: 'All',
+        description: 'Review for impacts on historic resources where applicable.',
+        related: ['Environmental Review'],
+        status: 'Missing'
+      },
+      {
+        name: 'Engineering Drawings',
+        authority: 'Engineering / Local',
+        stage: 'Construction',
+        risk: 'High',
+        state: 'All',
+        description: 'Stamped drawings used for construction, structural review, and permit support.',
+        related: ['FAA Obstruction Evaluation Filing'],
+        status: 'Uploaded'
+      },
+      {
+        name: 'Inspection Report',
+        authority: 'Operations / Safety',
+        stage: 'Maintenance',
+        risk: 'Medium',
+        state: 'All',
+        description: 'Operational inspection record for ongoing tower safety and maintenance.',
+        related: ['Maintenance Log'],
+        status: 'Approved'
+      },
+      {
+        name: 'Maintenance Log',
+        authority: 'Operator',
+        stage: 'Operations',
+        risk: 'Low',
+        state: 'All',
+        description: 'Running record of maintenance events, corrective actions, and recurring checks.',
+        related: ['Inspection Report'],
+        status: 'Uploaded'
+      }
+    ];
 
-<dialog id="checklistDialog">
-  <div class="modal">
-    <div class="modal-head">
-      <div>
-        <div class="section-title">Saved checklist</div>
-        <h2 style="margin:0;">Project selections</h2>
-      </div>
-      <button class="button ghost" id="closeChecklist" style="width:auto;">Close</button>
-    </div>
-    <div id="checklistItems" style="margin-top:16px;"></div>
-    <div class="actions" style="margin-top:18px;">
-      <button class="button secondary" id="exportSavedCsv">Export saved CSV</button>
-      <button class="button secondary" id="printSaved">Print / Save PDF</button>
-      <button class="button ghost" id="clearSaved">Clear saved checklist</button>
-    </div>
-  </div>
-</dialog>
+    const stagePills = document.querySelectorAll('.pill');
+    let currentStage = 'All';
 
-<script>
-const DOCUMENTS = [{"id": "fcc-antenna-structure-registration-asr", "category": "Permitting", "name": "FCC Antenna Structure Registration (ASR)", "description": "Registration of tower structure over 200 ft with FCC.", "authority": "FCC", "source": "https://www.fcc.gov/wireless/systems-utilities/antenna-structure-registration", "stage": "Permitting", "risk": "Critical", "badge": "Federal", "towerTypes": ["macro"], "buildTypes": ["new", "modification"], "dependsOn": ["FAA No Hazard Determination Letter"], "triggers": ["Tall structures or certain lighting/marking obligations"], "keywords": ["asr", "antenna structure registration", "fcc registration", "tower registration"], "related": ["FAA No Hazard Determination Letter", "Construction Notification (FCC Form 600)"], "required": true, "states": ["all"]}, {"id": "faa-no-hazard-determination-letter", "category": "Permitting", "name": "FAA No Hazard Determination Letter", "description": "FAA approval confirming no aviation hazard.", "authority": "FAA", "source": "https://oea.faa.gov/oea/asr", "stage": "Permitting", "risk": "Critical", "badge": "Federal", "towerTypes": ["macro"], "buildTypes": ["new", "modification"], "dependsOn": [], "triggers": ["Tall structures, proximity to airports, or air-navigation review"], "keywords": ["faa no hazard", "obstruction evaluation", "aviation review"], "related": ["FCC Antenna Structure Registration (ASR)"], "required": true, "states": ["all"]}, {"id": "local-zoning-conditional-use-permit", "category": "Permitting", "name": "Local Zoning/Conditional Use Permit", "description": "Local government approval for land use.", "authority": "Local Zoning", "source": "Varies by locality", "stage": "Permitting", "risk": "Critical", "badge": "Local", "towerTypes": ["macro", "small cell", "rooftop"], "buildTypes": ["new", "modification"], "dependsOn": ["Site Plan and Elevation Drawings"], "triggers": ["Local land-use approval requirements"], "keywords": ["zoning", "conditional use permit", "cup", "land use"], "related": ["Building/Construction Permit", "Neighbor Notification Records"], "required": true, "states": ["all"]}, {"id": "building-construction-permit", "category": "Permitting", "name": "Building/Construction Permit", "description": "Permit for physical construction.", "authority": "Local Building Dept", "source": "Varies by locality", "stage": "Construction", "risk": "High", "badge": "Local", "towerTypes": ["macro", "small cell", "rooftop"], "buildTypes": ["new", "modification"], "dependsOn": ["Structural Engineering Report", "Geotechnical Soil Report"], "triggers": ["Any physical build or substantial modification"], "keywords": ["building permit", "construction permit"], "related": ["Site Plan and Elevation Drawings"], "required": true, "states": ["all"]}, {"id": "environmental-assessment-ea-or-fonsi-finding", "category": "Permitting", "name": "Environmental Assessment (EA) or FONSI finding", "description": "NEPA compliance if significant impact.", "authority": "NEPA/FCC", "source": "https://www.fcc.gov/environmental", "stage": "Permitting", "risk": "High", "badge": "Federal", "towerTypes": ["macro", "small cell", "rooftop"], "buildTypes": ["new", "modification"], "dependsOn": ["Site Plan and Elevation Drawings"], "triggers": ["Federal environmental review triggers under NEPA/FCC rules"], "keywords": ["environmental assessment", "ea", "fonsi", "nepa"], "related": ["Local Zoning/Conditional Use Permit"], "required": false, "states": ["all", "CA", "WA", "NY"]}, {"id": "structural-engineering-report", "category": "Permitting", "name": "Structural Engineering Report", "description": "Engineer certification of load capacity.", "authority": "TIA-222", "source": "https://www.tiaonline.org/standards/standards-list/", "stage": "Construction", "risk": "High", "badge": "Engineering", "towerTypes": ["macro", "small cell", "rooftop"], "buildTypes": ["new", "modification"], "dependsOn": [], "triggers": ["New build, collocation, or load-bearing changes"], "keywords": ["structural report", "engineering report", "tia-222"], "related": ["Building/Construction Permit", "Annual Structural Mapping Report"], "required": true, "states": ["all"]}, {"id": "geotechnical-soil-report", "category": "Permitting", "name": "Geotechnical Soil Report", "description": "Soil stability analysis.", "authority": "Local Engineer", "source": "Local engineer", "stage": "Construction", "risk": "Conditional", "badge": "Engineering", "towerTypes": ["macro"], "buildTypes": ["new"], "dependsOn": [], "triggers": ["Ground-up sites or foundation-sensitive projects"], "keywords": ["geotechnical", "soil report", "foundation"], "related": ["Structural Engineering Report"], "required": false, "states": ["all"]}, {"id": "rf-exposure-compliance-report-nier", "category": "Permitting", "name": "RF Exposure Compliance Report (NIER)", "description": "Calculations showing RF below limits.", "authority": "FCC OET Bulletin 65", "source": "https://www.fcc.gov/general/oet-bulletin-65", "stage": "Permitting", "risk": "High", "badge": "Federal", "towerTypes": ["macro", "small cell", "rooftop"], "buildTypes": ["new", "modification"], "dependsOn": [], "triggers": ["RF-emitting equipment and human exposure assessment"], "keywords": ["rf exposure", "nier", "oet bulletin 65"], "related": ["RF Hazard Warning Signage Verification"], "required": true, "states": ["all"]}, {"id": "site-plan-and-elevation-drawings", "category": "Permitting", "name": "Site Plan and Elevation Drawings", "description": "Detailed site layouts.", "authority": "Local Planning", "source": "Local planning dept", "stage": "Site Acquisition", "risk": "High", "badge": "Design", "towerTypes": ["macro", "small cell", "rooftop"], "buildTypes": ["new", "modification"], "dependsOn": [], "triggers": ["Permitting packages and landlord/local review"], "keywords": ["site plan", "elevation drawings", "drawings"], "related": ["Local Zoning/Conditional Use Permit", "Building/Construction Permit", "As-Built Drawings"], "required": true, "states": ["all"]}, {"id": "performance-bond-surety-bond", "category": "Permitting", "name": "Performance Bond/Surety Bond", "description": "Financial guarantee for removal.", "authority": "Local Req", "source": "Local req", "stage": "Permitting", "risk": "Conditional", "badge": "Financial", "towerTypes": ["macro", "small cell", "rooftop"], "buildTypes": ["new"], "dependsOn": [], "triggers": ["Municipal restoration or completion assurance requirements"], "keywords": ["bond", "surety", "performance bond"], "related": ["Decommissioning Plan"], "required": false, "states": ["all"]}, {"id": "cell-tower-lease-agreement", "category": "Leasing", "name": "Cell Tower Lease Agreement", "description": "Primary contract with landowner.", "authority": "Contract Law", "source": "https://www.agreements.ai/templates/cell-tower-lease-agreement", "stage": "Site Acquisition", "risk": "Critical", "badge": "Commercial", "towerTypes": ["macro", "small cell", "rooftop"], "buildTypes": ["new", "modification"], "dependsOn": [], "triggers": ["Use of private or leased property"], "keywords": ["lease", "lease agreement", "site lease"], "related": ["Lease Amendments/Addendums", "Utility Easement Agreements", "Insurance Certificates (Liability, Property)"], "required": true, "states": ["all"]}, {"id": "lease-amendments-addendums", "category": "Leasing", "name": "Lease Amendments/Addendums", "description": "Changes to original lease.", "authority": "Contract Law", "source": "", "stage": "Site Acquisition", "risk": "High", "badge": "Commercial", "towerTypes": ["macro", "small cell", "rooftop"], "buildTypes": ["modification"], "dependsOn": ["Cell Tower Lease Agreement"], "triggers": ["Changes in term, equipment, rent, or access rights"], "keywords": ["lease amendment", "addendum"], "related": ["Cell Tower Lease Agreement"], "required": false, "states": ["all"]}, {"id": "rent-payment-ledgers", "category": "Leasing", "name": "Rent Payment Ledgers", "description": "Proof of payments.", "authority": "Contract", "source": "", "stage": "Operations", "risk": "Informational", "badge": "Commercial", "towerTypes": ["macro", "small cell", "rooftop"], "buildTypes": ["new", "modification"], "dependsOn": ["Cell Tower Lease Agreement"], "triggers": ["Ongoing lease administration"], "keywords": ["rent ledger", "payment ledger"], "related": ["Cell Tower Lease Agreement"], "required": false, "states": ["all"]}, {"id": "security-deposit-agreement", "category": "Leasing", "name": "Security Deposit Agreement", "description": "Deposit terms and returns.", "authority": "Contract", "source": "", "stage": "Site Acquisition", "risk": "Conditional", "badge": "Commercial", "towerTypes": ["macro", "small cell", "rooftop"], "buildTypes": ["new", "modification"], "dependsOn": ["Cell Tower Lease Agreement"], "triggers": ["Landlord security requirements"], "keywords": ["security deposit"], "related": ["Cell Tower Lease Agreement"], "required": false, "states": ["all"]}, {"id": "insurance-certificates-liability-property", "category": "Leasing", "name": "Insurance Certificates (Liability, Property)", "description": "Proof of coverage.", "authority": "Contract", "source": "", "stage": "Site Acquisition", "risk": "High", "badge": "Insurance", "towerTypes": ["macro", "small cell", "rooftop"], "buildTypes": ["new", "modification"], "dependsOn": ["Cell Tower Lease Agreement"], "triggers": ["Landlord and contractor risk allocation requirements"], "keywords": ["insurance certificate", "coi", "liability insurance"], "related": ["Cell Tower Lease Agreement", "Fall Protection and OSHA Compliance Records"], "required": true, "states": ["all"]}, {"id": "tia-222-structural-inspection-report", "category": "Maintenance", "name": "TIA-222 Structural Inspection Report", "description": "Every 3-10 years based on class.", "authority": "TIA-222-H", "source": "https://www.popprobe.com/checklist-library/telecommunications/tower-operations/telecom-cell-tower-inspection", "stage": "Maintenance", "risk": "High", "badge": "Engineering", "towerTypes": ["macro"], "buildTypes": ["new", "modification"], "dependsOn": ["Structural Engineering Report"], "triggers": ["Periodic structural integrity checks"], "keywords": ["structural inspection", "tia-222 inspection"], "related": ["Annual Structural Mapping Report", "Post-Storm/Event Damage Assessment"], "required": true, "states": ["all"]}, {"id": "maintenance-logbook-routine-checks", "category": "Maintenance", "name": "Maintenance Logbook (Routine Checks)", "description": "Daily/periodic checks.", "authority": "Operator Policy", "source": "Operator template", "stage": "Maintenance", "risk": "Medium", "badge": "Operations", "towerTypes": ["macro", "small cell", "rooftop"], "buildTypes": ["new", "modification"], "dependsOn": [], "triggers": ["Routine maintenance programs"], "keywords": ["maintenance logbook", "routine checks"], "related": ["Access Logbook", "Inventory List of Equipment"], "required": true, "states": ["all"]}, {"id": "ups-battery-test-records", "category": "Maintenance", "name": "UPS Battery Test Records", "description": "Quarterly/annual tests.", "authority": "NESC", "source": "https://www.nesc.org/", "stage": "Maintenance", "risk": "Medium", "badge": "Power", "towerTypes": ["macro", "small cell", "rooftop"], "buildTypes": ["new", "modification"], "dependsOn": [], "triggers": ["Backup power systems"], "keywords": ["ups battery", "battery test"], "related": ["Maintenance Logbook (Routine Checks)"], "required": false, "states": ["all"]}, {"id": "lightning-protection-system-test-records", "category": "Maintenance", "name": "Lightning Protection System Test Records", "description": "Annual grounding tests.", "authority": "NESC/UL96A", "source": "https://www.ul.com/services/lightning-protection-system-certification", "stage": "Maintenance", "risk": "Medium", "badge": "Safety", "towerTypes": ["macro", "small cell", "rooftop"], "buildTypes": ["new", "modification"], "dependsOn": [], "triggers": ["Lightning protection system installation"], "keywords": ["lightning protection", "grounding"], "related": ["Post-Storm/Event Damage Assessment"], "required": false, "states": ["all", "FL"]}, {"id": "antenna-line-sweep-test-results", "category": "Maintenance", "name": "Antenna/Line Sweep Test Results", "description": "Sweep tests for signal integrity.", "authority": "TIA-329", "source": "https://www.tiaonline.org/", "stage": "Construction", "risk": "Medium", "badge": "Performance", "towerTypes": ["macro", "small cell", "rooftop"], "buildTypes": ["new", "modification"], "dependsOn": [], "triggers": ["Commissioning or troubleshooting RF lines and antennas"], "keywords": ["line sweep", "antenna test"], "related": ["RF Exposure Compliance Report (NIER)"], "required": false, "states": ["all"]}, {"id": "ice-bridge-equipment-shelf-inspection-logs", "category": "Maintenance", "name": "Ice Bridge/Equipment Shelf Inspection Logs", "description": "Visual checks.", "authority": "Operator", "source": "", "stage": "Maintenance", "risk": "Informational", "badge": "Operations", "towerTypes": ["macro", "rooftop"], "buildTypes": ["new", "modification"], "dependsOn": [], "triggers": ["Equipment support and cable routing inspections"], "keywords": ["ice bridge", "equipment shelf"], "related": ["Visual Inspection Checklist"], "required": false, "states": ["all"]}, {"id": "post-storm-event-damage-assessment", "category": "Maintenance", "name": "Post-Storm/Event Damage Assessment", "description": "After events.", "authority": "Operator", "source": "", "stage": "Maintenance", "risk": "High", "badge": "Resilience", "towerTypes": ["macro", "small cell", "rooftop"], "buildTypes": ["new", "modification"], "dependsOn": [], "triggers": ["Severe weather, seismic, wildfire, or abnormal events"], "keywords": ["storm damage", "damage assessment"], "related": ["TIA-222 Structural Inspection Report", "Lightning Protection System Test Records"], "required": false, "states": ["all", "FL", "CO", "NC", "GA"]}, {"id": "annual-structural-mapping-report", "category": "Maintenance", "name": "Annual Structural Mapping Report", "description": "Annual mapping.", "authority": "TIA-222", "source": "TIA", "stage": "Compliance / Reporting", "risk": "Medium", "badge": "Engineering", "towerTypes": ["macro"], "buildTypes": ["new", "modification"], "dependsOn": ["TIA-222 Structural Inspection Report"], "triggers": ["Annual structural records and monitoring"], "keywords": ["annual structural mapping"], "related": ["TIA-222 Structural Inspection Report"], "required": false, "states": ["all"]}, {"id": "visual-inspection-checklist", "category": "Inspections", "name": "Visual Inspection Checklist", "description": "Visual structural check.", "authority": "TIA-222", "source": "https://www.cityofvancouver.us/business/building-construction/commercial-building-permits/commercial-cell-tower-checklist/", "stage": "Inspection & Safety", "risk": "Medium", "badge": "Safety", "towerTypes": ["macro", "small cell", "rooftop"], "buildTypes": ["new", "modification"], "dependsOn": [], "triggers": ["Routine field inspections"], "keywords": ["visual inspection"], "related": ["Drone/Non-Destructive Testing (NDT) Reports", "RF Hazard Warning Signage Verification"], "required": true, "states": ["all"]}, {"id": "drone-non-destructive-testing-ndt-reports", "category": "Inspections", "name": "Drone/Non-Destructive Testing (NDT) Reports", "description": "Modern inspection methods.", "authority": "ASTM", "source": "https://voliro.com/blog/cell-tower-maintenance/", "stage": "Inspection & Safety", "risk": "Conditional", "badge": "Advanced Inspection", "towerTypes": ["macro", "small cell", "rooftop"], "buildTypes": ["new", "modification"], "dependsOn": ["Visual Inspection Checklist"], "triggers": ["Hard-to-access structures or anomaly follow-up"], "keywords": ["drone inspection", "ndt"], "related": ["TIA-222 Structural Inspection Report"], "required": false, "states": ["all"]}, {"id": "climber-safety-certification-logs", "category": "Inspections", "name": "Climber Safety Certification Logs", "description": "Training records.", "authority": "OSHA 1926.451", "source": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.451", "stage": "Inspection & Safety", "risk": "High", "badge": "OSHA", "towerTypes": ["macro", "small cell", "rooftop"], "buildTypes": ["new", "modification"], "dependsOn": [], "triggers": ["Any climbing or elevated access work"], "keywords": ["climber safety", "certification logs"], "related": ["Fall Protection and OSHA Compliance Records"], "required": true, "states": ["all"]}, {"id": "fall-protection-and-osha-compliance-records", "category": "Inspections", "name": "Fall Protection and OSHA Compliance Records", "description": "Safety gear logs.", "authority": "OSHA", "source": "OSHA", "stage": "Inspection & Safety", "risk": "Critical", "badge": "OSHA", "towerTypes": ["macro", "small cell", "rooftop"], "buildTypes": ["new", "modification"], "dependsOn": [], "triggers": ["Work at height or fall hazard exposure"], "keywords": ["fall protection", "osha compliance"], "related": ["Climber Safety Certification Logs", "Insurance Certificates (Liability, Property)"], "required": true, "states": ["all"]}, {"id": "rf-hazard-warning-signage-verification", "category": "Inspections", "name": "RF Hazard Warning Signage Verification", "description": "Signage compliance.", "authority": "FCC", "source": "FCC signage req", "stage": "Inspection & Safety", "risk": "High", "badge": "Federal", "towerTypes": ["macro", "small cell", "rooftop"], "buildTypes": ["new", "modification"], "dependsOn": ["RF Exposure Compliance Report (NIER)"], "triggers": ["RF hazard zones and worker/public warning duties"], "keywords": ["rf hazard signage", "warning signs"], "related": ["RF Exposure Compliance Report (NIER)"], "required": true, "states": ["all"]}, {"id": "fcc-form-601-license-application", "category": "Compliance/Reporting", "name": "FCC Form 601 (License Application)", "description": "Spectrum license.", "authority": "FCC", "source": "https://www.fcc.gov/wireless/form-601", "stage": "Compliance / Reporting", "risk": "Critical", "badge": "Federal", "towerTypes": ["macro", "small cell", "rooftop"], "buildTypes": ["new", "modification"], "dependsOn": [], "triggers": ["Wireless license application or modification filing"], "keywords": ["fcc form 601", "license application"], "related": ["Construction Notification (FCC Form 600)", "Annual Ownership Report (FCC Form 602)"], "required": true, "states": ["all"]}, {"id": "fcc-antenna-structure-registration-form-854", "category": "Compliance/Reporting", "name": "FCC Antenna Structure Registration Form 854", "description": "ASR form.", "authority": "FCC", "source": "https://www.fcc.gov/wireless/form-854", "stage": "Compliance / Reporting", "risk": "Critical", "badge": "Federal", "towerTypes": ["macro"], "buildTypes": ["new", "modification"], "dependsOn": ["FAA No Hazard Determination Letter"], "triggers": ["Antenna structure registration filing"], "keywords": ["form 854", "asr form"], "related": ["FCC Antenna Structure Registration (ASR)"], "required": true, "states": ["all"]}, {"id": "annual-ownership-report-fcc-form-602", "category": "Compliance/Reporting", "name": "Annual Ownership Report (FCC Form 602)", "description": "Ownership updates.", "authority": "FCC", "source": "https://www.fcc.gov/wireless/form-602", "stage": "Compliance / Reporting", "risk": "High", "badge": "Federal", "towerTypes": ["macro", "small cell", "rooftop"], "buildTypes": ["new", "modification"], "dependsOn": ["FCC Form 601 (License Application)"], "triggers": ["Ownership disclosure and updates"], "keywords": ["form 602", "ownership report"], "related": ["FCC Form 601 (License Application)"], "required": false, "states": ["all"]}, {"id": "construction-notification-fcc-form-600", "category": "Compliance/Reporting", "name": "Construction Notification (FCC Form 600)", "description": "Notify FCC of build.", "authority": "FCC", "source": "https://www.fcc.gov/wireless/form-600", "stage": "Compliance / Reporting", "risk": "High", "badge": "Federal", "towerTypes": ["macro"], "buildTypes": ["new", "modification"], "dependsOn": ["FCC Antenna Structure Registration (ASR)"], "triggers": ["Notice that authorized construction is complete"], "keywords": ["form 600", "construction notification"], "related": ["FCC Antenna Structure Registration (ASR)"], "required": false, "states": ["all"]}, {"id": "rf-device-certification-fcc-id-docs", "category": "Compliance/Reporting", "name": "RF Device Certification (FCC ID docs)", "description": "Equipment certs.", "authority": "FCC", "source": "https://www.fcc.gov/oet/ea/fccid", "stage": "Compliance / Reporting", "risk": "Conditional", "badge": "Federal", "towerTypes": ["small cell", "rooftop"], "buildTypes": ["new", "modification"], "dependsOn": [], "triggers": ["Use of RF devices subject to equipment authorization"], "keywords": ["fcc id", "device certification"], "related": ["FCC Form 601 (License Application)"], "required": false, "states": ["all"]}, {"id": "access-logbook", "category": "Operational", "name": "Access Logbook", "description": "Visitor access records.", "authority": "Operator", "source": "", "stage": "Operations", "risk": "Medium", "badge": "Security", "towerTypes": ["macro", "small cell", "rooftop"], "buildTypes": ["new", "modification"], "dependsOn": [], "triggers": ["Controlled site access"], "keywords": ["access log", "site access"], "related": ["Maintenance Logbook (Routine Checks)"], "required": true, "states": ["all"]}, {"id": "utility-easement-agreements", "category": "Operational", "name": "Utility Easement Agreements", "description": "Utility rights.", "authority": "Local", "source": "Varies", "stage": "Site Acquisition", "risk": "High", "badge": "Commercial", "towerTypes": ["macro", "small cell", "rooftop"], "buildTypes": ["new", "modification"], "dependsOn": ["Cell Tower Lease Agreement"], "triggers": ["Utility service access or third-party land rights"], "keywords": ["utility easement", "easement"], "related": ["Cell Tower Lease Agreement"], "required": false, "states": ["all"]}, {"id": "neighbor-notification-records", "category": "Operational", "name": "Neighbor Notification Records", "description": "Local notices.", "authority": "Local", "source": "Local", "stage": "Permitting", "risk": "Conditional", "badge": "Local", "towerTypes": ["macro", "small cell", "rooftop"], "buildTypes": ["new", "modification"], "dependsOn": ["Local Zoning/Conditional Use Permit"], "triggers": ["Local notice or hearing requirements"], "keywords": ["neighbor notification", "public notice"], "related": ["Local Zoning/Conditional Use Permit"], "required": false, "states": ["all", "CA", "NY", "WA", "IL"]}, {"id": "decommissioning-plan", "category": "Operational", "name": "Decommissioning Plan", "description": "End-of-life plan.", "authority": "Local/FCC", "source": "FCC decommissioning policy", "stage": "Operations", "risk": "High", "badge": "Local", "towerTypes": ["macro", "small cell", "rooftop"], "buildTypes": ["new"], "dependsOn": [], "triggers": ["Permit closeout, restoration, or abandonment obligations"], "keywords": ["decommissioning", "site removal"], "related": ["Performance Bond/Surety Bond"], "required": false, "states": ["all"]}, {"id": "as-built-drawings", "category": "Operational", "name": "As-Built Drawings", "description": "Final construction docs.", "authority": "Engineer", "source": "", "stage": "Operations", "risk": "High", "badge": "Engineering", "towerTypes": ["macro", "small cell", "rooftop"], "buildTypes": ["new", "modification"], "dependsOn": ["Site Plan and Elevation Drawings"], "triggers": ["Project closeout and field-verified records"], "keywords": ["as built", "as-built drawings"], "related": ["Site Plan and Elevation Drawings", "Inventory List of Equipment"], "required": true, "states": ["all"]}, {"id": "inventory-list-of-equipment", "category": "Operational", "name": "Inventory List of Equipment", "description": "Equipment on site.", "authority": "Operator", "source": "", "stage": "Operations", "risk": "Medium", "badge": "Operations", "towerTypes": ["macro", "small cell", "rooftop"], "buildTypes": ["new", "modification"], "dependsOn": ["As-Built Drawings"], "triggers": ["Asset tracking and maintenance planning"], "keywords": ["inventory", "equipment list"], "related": ["Access Logbook", "Maintenance Logbook (Routine Checks)"], "required": true, "states": ["all"]}];
-const STATE_NOTES = {"CA": "California often adds CEQA review on top of federal and local requirements. Local planning scrutiny is frequently higher for visual and environmental impacts.", "TX": "Texas often depends heavily on municipal permitting and local development rules. Rural projects may move faster, but city-level variation is substantial.", "NY": "New York commonly involves tighter zoning, visual-impact review, and more rigorous local approvals in dense or sensitive areas.", "FL": "Florida projects often require closer wind-load, storm-hardening, and coastal resilience attention in engineering and inspection records.", "IL": "Illinois projects often turn on municipal zoning hearings, site-plan review, and utility coordination in built-up areas.", "WA": "Washington may involve stronger local environmental review and aesthetic concerns, especially near environmentally sensitive areas.", "CO": "Colorado often raises topography, access, and structural considerations; mountain and wildfire exposure can affect design and maintenance priorities.", "GA": "Georgia typically depends on county or municipal zoning and construction approvals, with common emphasis on utility coordination and neighborhood notice.", "NC": "North Carolina often combines local zoning scrutiny with storm-resilience and construction-permit requirements that vary by county and city.", "AZ": "Arizona often emphasizes structural, heat, and utility considerations, with local entitlement processes varying sharply by municipality."};
-
-const STAGES = ["All", "Site Acquisition", "Permitting", "Construction", "Operations", "Maintenance", "Inspection & Safety", "Compliance / Reporting"];
-const CATEGORY_ORDER = ["All", ...new Set(DOCUMENTS.map(d => d.category))];
-const RISK_WEIGHT = { Critical: 5, High: 4, Medium: 3, Conditional: 2, Informational: 1 };
-const STATE_NAME = {
-  CA: "California", TX: "Texas", NY: "New York", FL: "Florida", IL: "Illinois",
-  WA: "Washington", CO: "Colorado", GA: "Georgia", NC: "North Carolina", AZ: "Arizona"
-};
-
-const synonymMap = {
-  faa: ["FAA No Hazard Determination Letter", "FCC Antenna Structure Registration (ASR)", "FCC Antenna Structure Registration Form 854"],
-  fcc: ["FCC Antenna Structure Registration (ASR)", "FCC Form 601 (License Application)", "Construction Notification (FCC Form 600)", "RF Device Certification (FCC ID docs)", "RF Exposure Compliance Report (NIER)", "RF Hazard Warning Signage Verification"],
-  zoning: ["Local Zoning/Conditional Use Permit", "Neighbor Notification Records", "Site Plan and Elevation Drawings"],
-  permit: ["Local Zoning/Conditional Use Permit", "Building/Construction Permit", "Performance Bond/Surety Bond"],
-  lease: ["Cell Tower Lease Agreement", "Lease Amendments/Addendums", "Insurance Certificates (Liability, Property)", "Utility Easement Agreements"],
-  insurance: ["Insurance Certificates (Liability, Property)"],
-  safety: ["Fall Protection and OSHA Compliance Records", "Climber Safety Certification Logs", "RF Hazard Warning Signage Verification", "Visual Inspection Checklist"],
-  osha: ["Fall Protection and OSHA Compliance Records", "Climber Safety Certification Logs"],
-  environmental: ["Environmental Assessment (EA) or FONSI finding"],
-  nepa: ["Environmental Assessment (EA) or FONSI finding"],
-  storm: ["Post-Storm/Event Damage Assessment", "Lightning Protection System Test Records"],
-  inspection: ["Visual Inspection Checklist", "Drone/Non-Destructive Testing (NDT) Reports", "TIA-222 Structural Inspection Report"],
-  structural: ["Structural Engineering Report", "TIA-222 Structural Inspection Report", "Annual Structural Mapping Report"],
-  asr: ["FCC Antenna Structure Registration (ASR)", "FCC Antenna Structure Registration Form 854"],
-  modification: ["Lease Amendments/Addendums", "Building/Construction Permit", "Structural Engineering Report", "As-Built Drawings"],
-  rooftop: ["RF Device Certification (FCC ID docs)", "Building/Construction Permit", "Local Zoning/Conditional Use Permit"],
-  "small cell": ["Local Zoning/Conditional Use Permit", "RF Device Certification (FCC ID docs)", "Neighbor Notification Records"],
-  macro: ["FAA No Hazard Determination Letter", "FCC Antenna Structure Registration (ASR)", "Geotechnical Soil Report", "TIA-222 Structural Inspection Report"]
-};
-
-const ui = {
-  searchInput: document.getElementById("searchInput"),
-  stageChips: document.getElementById("stageChips"),
-  categoryChips: document.getElementById("categoryChips"),
-  towerType: document.getElementById("towerType"),
-  buildType: document.getElementById("buildType"),
-  stateSelect: document.getElementById("stateSelect"),
-  riskSelect: document.getElementById("riskSelect"),
-  sortSelect: document.getElementById("sortSelect"),
-  resultCount: document.getElementById("resultCount"),
-  resultSummary: document.getElementById("resultSummary"),
-  stateNote: document.getElementById("stateNote"),
-  criticalPath: document.getElementById("criticalPath"),
-  resultsGrid: document.getElementById("resultsGrid"),
-  resultsTableWrap: document.getElementById("resultsTableWrap"),
-  detailDialog: document.getElementById("detailDialog"),
-  checklistDialog: document.getElementById("checklistDialog")
-};
-
-const state = {
-  stage: "All",
-  category: "All",
-  search: "",
-  towerType: "",
-  buildType: "",
-  stateCode: "",
-  risk: "",
-  sort: "score",
-  tableView: false
-};
-
-function createChip(label, value, group, activeValue) {
-  const button = document.createElement("button");
-  button.className = "chip" + (value === activeValue ? " active" : "");
-  button.textContent = label;
-  button.addEventListener("click", () => {
-    state[group] = value;
-    renderFilters();
-    render();
-  });
-  return button;
-}
-
-function renderFilters() {
-  ui.stageChips.innerHTML = "";
-  STAGES.forEach(stageValue => ui.stageChips.appendChild(createChip(stageValue, stageValue, "stage", state.stage)));
-  ui.categoryChips.innerHTML = "";
-  CATEGORY_ORDER.forEach(cat => ui.categoryChips.appendChild(createChip(cat, cat, "category", state.category)));
-  ui.searchInput.value = state.search;
-  ui.towerType.value = state.towerType;
-  ui.buildType.value = state.buildType;
-  ui.stateSelect.value = state.stateCode;
-  ui.riskSelect.value = state.risk;
-  ui.sortSelect.value = state.sort;
-}
-
-function tokenizeQuery(query) {
-  return query.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean);
-}
-
-function inferStateFromQuery(tokens) {
-  const pairs = [
-    ["california", "CA"], ["texas", "TX"], ["new york", "NY"], ["florida", "FL"], ["illinois", "IL"],
-    ["washington", "WA"], ["colorado", "CO"], ["georgia", "GA"], ["north carolina", "NC"], ["arizona", "AZ"]
-  ];
-  const full = tokens.join(" ");
-  for (const [phrase, code] of pairs) {
-    if (full.includes(phrase) || tokens.includes(code.toLowerCase())) return code;
-  }
-  return "";
-}
-
-function smartInterpretation(query) {
-  const tokens = tokenizeQuery(query);
-  const joined = tokens.join(" ");
-  const result = {
-    impliedStage: "",
-    impliedTowerType: "",
-    impliedBuildType: "",
-    impliedState: inferStateFromQuery(tokens),
-    boostedNames: new Set(),
-    summaryBits: []
-  };
-
-  if (joined.includes("site acquisition") || joined.includes("landlord") || joined.includes("lease")) result.impliedStage = "Site Acquisition";
-  else if (joined.includes("permit") || joined.includes("zoning") || joined.includes("faa") || joined.includes("fcc")) result.impliedStage = "Permitting";
-  else if (joined.includes("construction") || joined.includes("foundation") || joined.includes("as built") || joined.includes("as-built")) result.impliedStage = "Construction";
-  else if (joined.includes("maintenance") || joined.includes("routine")) result.impliedStage = "Maintenance";
-  else if (joined.includes("inspection") || joined.includes("safety") || joined.includes("osha")) result.impliedStage = "Inspection & Safety";
-  else if (joined.includes("report") || joined.includes("ownership") || joined.includes("form 601") || joined.includes("form 854")) result.impliedStage = "Compliance / Reporting";
-
-  if (joined.includes("macro")) result.impliedTowerType = "macro";
-  if (joined.includes("small cell")) result.impliedTowerType = "small cell";
-  if (joined.includes("rooftop")) result.impliedTowerType = "rooftop";
-  if (joined.includes("new build") || joined.includes("new tower") || joined.includes("ground up")) result.impliedBuildType = "new";
-  if (joined.includes("modification") || joined.includes("collocation") || joined.includes("upgrade")) result.impliedBuildType = "modification";
-
-  tokens.forEach(token => { if (synonymMap[token]) synonymMap[token].forEach(name => result.boostedNames.add(name)); });
-  Object.entries(synonymMap).forEach(([key, names]) => { if (joined.includes(key)) names.forEach(name => result.boostedNames.add(name)); });
-
-  if (result.impliedStage) result.summaryBits.push("search suggests " + result.impliedStage.toLowerCase());
-  if (result.impliedTowerType) result.summaryBits.push("tower type inferred: " + result.impliedTowerType);
-  if (result.impliedBuildType) result.summaryBits.push("build inferred: " + result.impliedBuildType);
-  if (result.impliedState) result.summaryBits.push("state inferred: " + STATE_NAME[result.impliedState]);
-  return result;
-}
-
-function getSavedChecklist() {
-  try { return JSON.parse(localStorage.getItem("tower-doc-checklist") || "[]"); }
-  catch { return []; }
-}
-function setSavedChecklist(ids) { localStorage.setItem("tower-doc-checklist", JSON.stringify(ids)); }
-function toggleSaved(id) {
-  const saved = new Set(getSavedChecklist());
-  if (saved.has(id)) saved.delete(id); else saved.add(id);
-  setSavedChecklist([...saved]);
-  render();
-}
-
-function documentScore(doc, smart) {
-  let score = 0;
-  const search = state.search.trim().toLowerCase();
-  if (search) {
-    const hay = `${doc.name} ${doc.description} ${doc.authority} ${doc.keywords.join(" ")} ${doc.category} ${doc.stage}`.toLowerCase();
-    const tokens = tokenizeQuery(search);
-    tokens.forEach(tok => { if (hay.includes(tok)) score += 4; });
-    if (hay.includes(search)) score += 8;
-    if (smart.boostedNames.has(doc.name)) score += 14;
-    if (smart.impliedStage && smart.impliedStage === doc.stage) score += 5;
-    if (smart.impliedTowerType && doc.towerTypes.includes(smart.impliedTowerType)) score += 4;
-    if (smart.impliedBuildType && doc.buildTypes.includes(smart.impliedBuildType)) score += 4;
-    if (smart.impliedState && (doc.states.includes("all") || doc.states.includes(smart.impliedState))) score += 2;
-  }
-  if (state.stage !== "All" && doc.stage === state.stage) score += 6;
-  if (state.category !== "All" && doc.category === state.category) score += 6;
-  if (state.towerType && doc.towerTypes.includes(state.towerType)) score += 6;
-  if (state.buildType && doc.buildTypes.includes(state.buildType)) score += 6;
-  if (state.stateCode && (doc.states.includes("all") || doc.states.includes(state.stateCode))) score += 3;
-  score += RISK_WEIGHT[doc.risk] || 0;
-  if (doc.required) score += 2;
-  return score;
-}
-
-function filteredDocuments() {
-  const smart = smartInterpretation(state.search);
-  let docs = DOCUMENTS.filter(doc => {
-    if (state.stage !== "All" && doc.stage !== state.stage) return false;
-    if (state.category !== "All" && doc.category !== state.category) return false;
-    if (state.towerType && !doc.towerTypes.includes(state.towerType)) return false;
-    if (state.buildType && !doc.buildTypes.includes(state.buildType)) return false;
-    if (state.risk && doc.risk !== state.risk) return false;
-    if (state.stateCode && !(doc.states.includes("all") || doc.states.includes(state.stateCode))) return false;
-    if (state.search.trim()) {
-      const hay = `${doc.name} ${doc.description} ${doc.authority} ${doc.keywords.join(" ")} ${doc.category} ${doc.stage}`.toLowerCase();
-      const tokens = tokenizeQuery(state.search);
-      const tokenMatch = tokens.some(tok => hay.includes(tok)) || smart.boostedNames.has(doc.name);
-      if (!tokenMatch) return false;
+    function showSection(id) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.section === id));
     }
-    return true;
-  }).map(doc => ({ ...doc, score: documentScore(doc, smart) }));
 
-  if (state.sort === "risk") docs.sort((a,b) => (RISK_WEIGHT[b.risk] - RISK_WEIGHT[a.risk]) || a.name.localeCompare(b.name));
-  else if (state.sort === "name") docs.sort((a,b) => a.name.localeCompare(b.name));
-  else if (state.sort === "stage") docs.sort((a,b) => a.stage.localeCompare(b.stage) || a.name.localeCompare(b.name));
-  else docs.sort((a,b) => b.score - a.score || (RISK_WEIGHT[b.risk] - RISK_WEIGHT[a.risk]) || a.name.localeCompare(b.name));
-  return { docs, smart };
-}
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => showSection(btn.dataset.section));
+    });
 
-function sourceMarkup(source) {
-  if (!source || /^nan$/i.test(String(source))) return '<span class="muted">No source link listed</span>';
-  if (/^https?:\/\//i.test(source)) return `<a href="${source}" target="_blank" rel="noopener noreferrer">Official source</a>`;
-  return `<span class="muted">${source}</span>`;
-}
+    function smartMatch(doc, query) {
+      const q = query.toLowerCase();
+      const hay = [doc.name, doc.authority, doc.stage, doc.state, doc.description, ...(doc.related || [])].join(' ').toLowerCase();
+      if (!q.trim()) return true;
 
-function relationshipMarkup(doc) {
-  const blocks = [];
-  if (doc.dependsOn && doc.dependsOn.length) blocks.push(`<div><strong>Depends on:</strong> ${doc.dependsOn.join(", ")}</div>`);
-  if (doc.related && doc.related.length) blocks.push(`<div><strong>Often paired with:</strong> ${doc.related.join(", ")}</div>`);
-  if (doc.triggers && doc.triggers.length) blocks.push(`<div><strong>Triggered by:</strong> ${doc.triggers.join(", ")}</div>`);
-  return blocks.join("");
-}
+      const synonymRules = [
+        { terms: ['faa', 'air', 'obstruction'], target: 'faa' },
+        { terms: ['fcc', 'registration', 'asr'], target: 'fcc' },
+        { terms: ['texas', 'tx'], target: 'texas' },
+        { terms: ['california', 'ca', 'ceqa'], target: 'california' },
+        { terms: ['new tower', 'new build', 'new macro tower'], target: 'permitting' },
+        { terms: ['maintenance', 'inspection'], target: 'maintenance' },
+      ];
 
-function renderCards(docs) {
-  const saved = new Set(getSavedChecklist());
-  ui.resultsGrid.innerHTML = "";
-  if (!docs.length) {
-    ui.resultsGrid.innerHTML = `<div class="empty">No documents matched the current filters. Reset filters or broaden the search terms.</div>`;
-    return;
-  }
-  docs.forEach(doc => {
-    const card = document.createElement("article");
-    card.className = "card";
-    card.innerHTML = `
-      <div class="meta">
-        <span class="pill risk-${doc.risk.replace(/\s+/g, '-')}">${doc.risk}</span>
-        <span class="pill">${doc.stage}</span>
-        <span class="pill">${doc.category}</span>
-        <span class="pill">${doc.authority}</span>
-      </div>
-      <h3>${doc.name}</h3>
-      <p>${doc.description}</p>
-      <div class="meta">
-        <span class="pill">${doc.badge}</span>
-        <span class="pill">${doc.required ? "Likely required" : "Condition-dependent"}</span>
-        <span class="pill">Tower: ${doc.towerTypes.join(", ")}</span>
-      </div>
-      <div class="small muted">${relationshipMarkup(doc)}</div>
-      <div class="spacer"></div>
-      <div class="actions">
-        <button class="link-btn primary" data-open="${doc.id}">View details</button>
-        <button class="link-btn" data-save="${doc.id}">${saved.has(doc.id) ? "Remove from checklist" : "Save to checklist"}</button>
-        <span class="small">${sourceMarkup(doc.source)}</span>
-      </div>
-    `;
-    ui.resultsGrid.appendChild(card);
-  });
-}
+      let expanded = q;
+      synonymRules.forEach(rule => {
+        if (rule.terms.some(t => q.includes(t))) expanded += ' ' + rule.target;
+      });
 
-function renderTable(docs) {
-  if (!docs.length) {
-    ui.resultsTableWrap.innerHTML = `<div class="empty">No matching documents.</div>`;
-    return;
-  }
-  ui.resultsTableWrap.innerHTML = `
-    <table>
-      <thead>
-        <tr>
-          <th>Document</th>
-          <th>Stage</th>
-          <th>Risk</th>
-          <th>Authority</th>
-          <th>Relationship cues</th>
-          <th>Source</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${docs.map(doc => `
-          <tr>
-            <td><strong>${doc.name}</strong><br><span class="muted">${doc.description}</span></td>
-            <td>${doc.stage}</td>
-            <td>${doc.risk}</td>
-            <td>${doc.authority}</td>
-            <td class="small">${relationshipMarkup(doc) || '<span class="muted">None listed</span>'}</td>
-            <td>${sourceMarkup(doc.source)}</td>
-          </tr>
-        `).join("")}
-      </tbody>
-    </table>
-  `;
-}
+      return expanded.split(/\s+/).every(token => !token || hay.includes(token));
+    }
 
-function renderStateNote(smart) {
-  const code = state.stateCode || smart.impliedState;
-  if (!code || !STATE_NOTES[code]) {
-    ui.stateNote.style.display = "none";
-    ui.stateNote.innerHTML = "";
-    return;
-  }
-  ui.stateNote.style.display = "block";
-  ui.stateNote.innerHTML = `<strong>${STATE_NAME[code]} overlay:</strong> ${STATE_NOTES[code]}`;
-}
-
-function buildCriticalPath(docs) {
-  const critical = docs.filter(d => d.risk === "Critical" || (d.required && (d.risk === "High" || d.risk === "Critical"))).slice(0, 6);
-  if (!critical.length) {
-    ui.criticalPath.style.display = "none";
-    ui.criticalPath.innerHTML = "";
-    return;
-  }
-  ui.criticalPath.style.display = "block";
-  ui.criticalPath.innerHTML = `<strong>Suggested critical path:</strong> ${critical.map(d => d.name).join(" → ")}`;
-}
-
-function renderSummary(docs, smart) {
-  ui.resultCount.textContent = docs.length;
-  const bits = [];
-  if (state.stage !== "All") bits.push(`stage: ${state.stage}`);
-  if (state.category !== "All") bits.push(`category: ${state.category}`);
-  if (state.towerType) bits.push(`tower: ${state.towerType}`);
-  if (state.buildType) bits.push(`build: ${state.buildType}`);
-  if (state.stateCode) bits.push(`state: ${STATE_NAME[state.stateCode]}`);
-  if (state.risk) bits.push(`risk: ${state.risk}`);
-  if (smart.summaryBits.length) bits.push(...smart.summaryBits);
-  ui.resultSummary.textContent = bits.length ? bits.join(" · ") : "No filters applied.";
-}
-
-function render() {
-  const { docs, smart } = filteredDocuments();
-  renderStateNote(smart);
-  renderSummary(docs, smart);
-  buildCriticalPath(docs);
-  renderCards(docs);
-  renderTable(docs);
-  ui.resultsGrid.style.display = state.tableView ? "none" : "grid";
-  ui.resultsTableWrap.style.display = state.tableView ? "block" : "none";
-}
-
-function openDetail(id) {
-  const doc = DOCUMENTS.find(d => d.id === id);
-  if (!doc) return;
-  document.getElementById("modalTitle").textContent = doc.name;
-  document.getElementById("modalMeta").innerHTML = `
-    <span class="pill risk-${doc.risk.replace(/\s+/g,'-')}">${doc.risk}</span>
-    <span class="pill">${doc.stage}</span>
-    <span class="pill">${doc.category}</span>
-    <span class="pill">${doc.authority}</span>
-  `;
-  document.getElementById("modalDescription").textContent = doc.description;
-  document.getElementById("modalTriggers").textContent = doc.triggers.join("; ");
-  document.getElementById("modalRelationships").innerHTML = relationshipMarkup(doc) || '<span class="muted">No explicit relationships listed.</span>';
-  document.getElementById("modalFields").innerHTML = `
-    <div><strong>Required status:</strong> ${doc.required ? "Likely required in many projects" : "Condition-dependent"}</div>
-    <div><strong>Tower types:</strong> ${doc.towerTypes.join(", ")}</div>
-    <div><strong>Build types:</strong> ${doc.buildTypes.join(", ")}</div>
-    <div><strong>States:</strong> ${doc.states.includes("all") ? "Broadly applicable with local variation" : doc.states.join(", ")}</div>
-    <div><strong>Source:</strong> ${sourceMarkup(doc.source)}</div>
-    <div><strong>Keywords:</strong> ${doc.keywords.join(", ")}</div>
-  `;
-  ui.detailDialog.showModal();
-}
-
-function runWizard() {
-  const docs = DOCUMENTS.filter(doc => {
-    if (state.towerType && !doc.towerTypes.includes(state.towerType)) return false;
-    if (state.buildType && !doc.buildTypes.includes(state.buildType)) return false;
-    if (state.stage !== "All" && doc.stage !== state.stage) return false;
-    if (state.stateCode && !(doc.states.includes("all") || doc.states.includes(state.stateCode))) return false;
-    return doc.required || doc.risk === "Critical" || doc.risk === "High";
-  }).sort((a,b) => (RISK_WEIGHT[b.risk]-RISK_WEIGHT[a.risk]) || a.name.localeCompare(b.name));
-  const saved = new Set(getSavedChecklist());
-  docs.forEach(d => saved.add(d.id));
-  setSavedChecklist([...saved]);
-  render();
-  showSavedChecklist("Wizard saved " + docs.length + " recommended documents to the checklist.");
-}
-
-function csvFromDocs(docs) {
-  const headers = ["Document Name","Category","Stage","Risk","Authority","Description","Source"];
-  const rows = docs.map(d => [d.name, d.category, d.stage, d.risk, d.authority, d.description, d.source || ""]);
-  const allRows = [headers, ...rows];
-  return allRows.map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(",")).join("\n");
-}
-
-function downloadText(filename, text, type="text/plain;charset=utf-8") {
-  const blob = new Blob([text], { type });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
-}
-
-function exportCurrentCsv() {
-  const docs = filteredDocuments().docs;
-  downloadText("cell-tower-checklist.csv", csvFromDocs(docs), "text/csv;charset=utf-8");
-}
-
-function showSavedChecklist(message="") {
-  const ids = getSavedChecklist();
-  const docs = ids.map(id => DOCUMENTS.find(d => d.id === id)).filter(Boolean)
-    .sort((a,b) => (RISK_WEIGHT[b.risk]-RISK_WEIGHT[a.risk]) || a.name.localeCompare(b.name));
-  const wrap = document.getElementById("checklistItems");
-  wrap.innerHTML = `
-    ${message ? `<div class="info-strip">${message}</div>` : ""}
-    ${docs.length ? docs.map(doc => `
-      <div class="check-item">
-        <input type="checkbox" checked data-remove="${doc.id}" />
-        <div>
-          <strong>${doc.name}</strong>
-          <div class="small muted">${doc.stage} · ${doc.risk} · ${doc.authority}</div>
-          <div class="small">${doc.description}</div>
+    function renderDocs() {
+      const query = document.getElementById('searchInput').value || '';
+      const list = document.getElementById('docList');
+      const filtered = docs.filter(doc => (currentStage === 'All' || doc.stage === currentStage) && smartMatch(doc, query));
+      list.innerHTML = filtered.map(doc => `
+        <div class="doc-card">
+          <div class="doc-top">
+            <div>
+              <h3>${doc.name}</h3>
+              <div class="muted tiny">${doc.authority} · ${doc.stage} · State overlay: ${doc.state}</div>
+            </div>
+            <span class="badge risk-${doc.risk.toLowerCase()}">${doc.risk} risk</span>
+          </div>
+          <div class="badges">
+            <span class="badge status-${doc.status.toLowerCase()}">${doc.status}</span>
+          </div>
+          <p class="muted">${doc.description}</p>
+          <div class="relationship-box"><strong>Related records:</strong> ${doc.related.join(', ')}</div>
+          <div class="doc-actions">
+            <a class="link-btn" href="#" onclick="showSection('workspace'); return false;">Open in project workspace</a>
+            <a class="link-btn" href="#" onclick="showSection('audit'); return false;">View proof concept</a>
+          </div>
         </div>
-      </div>
-    `).join("") : '<div class="empty">No saved documents yet.</div>'}
-  `;
-  ui.checklistDialog.showModal();
-}
+      `).join('') || `<div class="card"><strong>No results.</strong><div class="muted" style="margin-top:8px;">Try a broader query or switch lifecycle stage.</div></div>`;
+    }
 
-document.addEventListener("click", (e) => {
-  const open = e.target.closest("[data-open]");
-  const save = e.target.closest("[data-save]");
-  const remove = e.target.closest("[data-remove]");
-  if (open) openDetail(open.dataset.open);
-  if (save) toggleSaved(save.dataset.save);
-  if (remove) {
-    const saved = new Set(getSavedChecklist());
-    saved.delete(remove.dataset.remove);
-    setSavedChecklist([...saved]);
-    showSavedChecklist();
-    render();
-  }
-});
+    stagePills.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentStage = btn.dataset.stage;
+        renderDocs();
+      });
+    });
 
-ui.searchInput.addEventListener("input", (e) => { state.search = e.target.value; render(); });
-ui.towerType.addEventListener("change", (e) => { state.towerType = e.target.value; render(); });
-ui.buildType.addEventListener("change", (e) => { state.buildType = e.target.value; render(); });
-ui.stateSelect.addEventListener("change", (e) => { state.stateCode = e.target.value; render(); });
-ui.riskSelect.addEventListener("change", (e) => { state.risk = e.target.value; render(); });
-ui.sortSelect.addEventListener("change", (e) => { state.sort = e.target.value; render(); });
+    document.getElementById('searchInput').addEventListener('input', renderDocs);
 
-document.getElementById("clearFilters").addEventListener("click", () => {
-  Object.assign(state, { stage: "All", category: "All", search: "", towerType: "", buildType: "", stateCode: "", risk: "", sort: "score" });
-  renderFilters();
-  render();
-});
-document.getElementById("runWizard").addEventListener("click", runWizard);
-document.getElementById("exportCsv").addEventListener("click", exportCurrentCsv);
-document.getElementById("printChecklist").addEventListener("click", () => window.print());
-document.getElementById("toggleTable").addEventListener("click", () => {
-  state.tableView = !state.tableView;
-  document.getElementById("toggleTable").textContent = state.tableView ? "Card view" : "Table view";
-  render();
-});
-document.getElementById("showChecklist").addEventListener("click", () => showSavedChecklist());
-document.getElementById("closeModal").addEventListener("click", () => ui.detailDialog.close());
-document.getElementById("closeChecklist").addEventListener("click", () => ui.checklistDialog.close());
-document.getElementById("exportSavedCsv").addEventListener("click", () => {
-  const docs = getSavedChecklist().map(id => DOCUMENTS.find(d => d.id === id)).filter(Boolean);
-  downloadText("saved-cell-tower-checklist.csv", csvFromDocs(docs), "text/csv;charset=utf-8");
-});
-document.getElementById("printSaved").addEventListener("click", () => window.print());
-document.getElementById("clearSaved").addEventListener("click", () => {
-  setSavedChecklist([]);
-  showSavedChecklist();
-  render();
-});
+    function buildChecklist() {
+      const type = document.getElementById('towerType').value;
+      const state = document.getElementById('projectState').value;
+      const scope = document.getElementById('projectScope').value;
+      const stage = document.getElementById('projectStage').value;
 
-renderFilters();
-render();
-</script>
+      const results = docs.filter(doc => {
+        const stageOk = stage === doc.stage || stage === 'Permitting' || doc.stage === 'Site Acquisition';
+        const stateOk = doc.state === 'All' || doc.state === state;
+        if (scope === 'Modification' && doc.name === 'Lease Agreement') return false;
+        if (type === 'Small Cell' && doc.name.includes('Antenna Structure Registration')) return false;
+        return stageOk && stateOk;
+      }).slice(0, 12);
+
+      const checklist = document.getElementById('checklist');
+      checklist.innerHTML = results.map(doc => `
+        <div class="check-item">
+          <div>
+            <strong>${doc.name}</strong><br>
+            <span class="muted tiny">${state} · ${type} · ${scope} · ${doc.stage}</span>
+          </div>
+          <span class="badge risk-${doc.risk.toLowerCase()}">${doc.risk}</span>
+        </div>
+      `).join('');
+    }
+
+    function exportChecklist() {
+      const rows = [...document.querySelectorAll('#checklist .check-item')].map(item => {
+        const text = item.querySelector('strong').textContent;
+        const meta = item.querySelector('.muted').textContent;
+        const risk = item.querySelector('.badge').textContent;
+        return [text, meta, risk];
+      });
+      if (!rows.length) buildChecklist();
+      const finalRows = [...document.querySelectorAll('#checklist .check-item')].map(item => {
+        const text = item.querySelector('strong').textContent;
+        const meta = item.querySelector('.muted').textContent;
+        const risk = item.querySelector('.badge').textContent;
+        return [text, meta, risk];
+      });
+      const csv = ['Document,Project Context,Risk', ...finalRows.map(r => r.map(v => '"' + v.replace(/"/g, '""') + '"').join(','))].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'project-checklist.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    buildChecklist();
+    renderDocs();
+  </script>
 </body>
 </html>
